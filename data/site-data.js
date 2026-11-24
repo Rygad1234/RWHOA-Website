@@ -251,11 +251,13 @@
     const frame = opts.frame || "var(--logo-frame, #1A1D1B)";
     const pine = opts.pine || "var(--logo-pine, #1B3B2B)";
     const bark = opts.bark || "var(--logo-bark, #6B4423)";
+    const coneDark = opts.coneDark || "var(--logo-cone-dark, #3E2716)";
     const highlight = opts.highlight || "var(--logo-highlight, #F6F3EC)";
     const woodcut = Boolean(opts.woodcut);
     const fCol = woodcut ? "#141614" : frame;
     const pCol = woodcut ? "#141614" : pine;
     const bCol = woodcut ? "#141614" : bark;
+    const dCol = woodcut ? "#141614" : coneDark;
     const hCol = woodcut ? "#F3EFE6" : highlight;
 
     return (
@@ -263,7 +265,7 @@
       size +
       '" height="' +
       size +
-      '" role="img" aria-label="Rolling Woods HOA pine branch and pinecone logo" style="display:block;flex-shrink:0;">' +
+      '" role="img" aria-label="Rolling Woods HOA pine branch and curved-plate open pinecone logo" style="display:block;flex-shrink:0;">' +
       '<rect x="11" y="11" width="98" height="98" rx="' +
       (woodcut ? "0.5" : "1") +
       '" fill="none" stroke="' +
@@ -297,68 +299,61 @@
       '" stroke-width="1.2" stroke-linejoin="round"/>' +
       '<g stroke="' +
       hCol +
-      '" stroke-width="1" stroke-linecap="round" opacity="0.6">' +
+      '" stroke-width="1" stroke-linecap="round" opacity="0.55">' +
       '<path d="M27 25 L35 33"/><path d="M44 42 L53 51"/><path d="M62 60 L72 70"/><path d="M81 79 L91 89"/>' +
       "</g>" +
-      '<g transform="translate(41 70) rotate(24)">' +
-      '<ellipse cx="0" cy="2" rx="7.5" ry="17" fill="' +
-      fCol +
-      '"/>' +
-      '<g fill="' +
-      bCol +
-      '" stroke="' +
-      (woodcut ? hCol : fCol) +
-      '" stroke-width="1.15" stroke-linejoin="round">' +
-      '<path d="M-2 -17 L-11.5 -12 L-8.5 -7.5 L-1 -11 Z"/><path d="M2 -17 L11.5 -12 L8.5 -7.5 L1 -11 Z"/>' +
-      '<path d="M-5 -14 L0 -18.5 L5 -14 L3.5 -9 L-3.5 -9 Z"/>' +
-      '<path d="M-5 -10 L-16 -5 L-13 0.5 L-3.5 -4.5 Z"/><path d="M5 -10 L16 -5 L13 0.5 L3.5 -4.5 Z"/>' +
-      '<path d="M-8.5 -8.5 L-3 -12 L1.5 -6 L-4.5 -3 Z"/><path d="M8.5 -8.5 L3 -12 L-1.5 -6 L4.5 -3 Z"/>' +
-      '<path d="M-6 -2 L-18 2.5 L-14.5 8 L-4 3 Z"/><path d="M6 -2 L18 2.5 L14.5 8 L4 3 Z"/>' +
-      '<path d="M-9 -1 L-2.5 -4.5 L2 2.5 L-5 5.5 Z"/><path d="M9 -1 L2.5 -4.5 L-2 2.5 L5 5.5 Z"/>' +
-      '<path d="M-5 5.5 L-14.5 10.5 L-11 15.5 L-3 10.5 Z"/><path d="M5 5.5 L14.5 10.5 L11 15.5 L3 10.5 Z"/>' +
-      '<path d="M-5.5 7 L0 3.5 L5.5 7 L3.5 13 L-3.5 13 Z"/>' +
-      '<path d="M-4 13 L-9.5 18.5 L-5.5 21.5 L-1 16.5 Z"/><path d="M4 13 L9.5 18.5 L5.5 21.5 L1 16.5 Z"/>' +
-      '<path d="M-3.5 15 L0 23.5 L3.5 15 L0 12.5 Z"/>' +
+      '<g transform="translate(41 70) rotate(23)" stroke="' +
+      hCol +
+      '" stroke-width="1.3" stroke-linejoin="round">' +
+      '<path fill="' + dCol + '" d="M-9 -12 C-9 -16 -3.5 -17 0 -15.5 C-1 -12 -4.5 -10 -9 -12 Z"/>' +
+      '<path fill="' + dCol + '" d="M9 -12 C9 -16 3.5 -17 0 -15.5 C1 -12 4.5 -10 9 -12 Z"/>' +
+      '<path fill="' + dCol + '" d="M-4.5 -14 Q0 -19 4.5 -14 C4.8 -10.5 2.5 -8.5 0 -8.5 C-2.5 -8.5 -4.8 -10.5 -4.5 -14 Z"/>' +
+      '<path fill="' + dCol + '" d="M-7 -9.5 C-12 -9.5 -14 -5.5 -11.5 -3 C-8.5 -3.5 -6 -6 -7 -9.5 Z"/>' +
+      '<path fill="' + dCol + '" d="M7 -9.5 C12 -9.5 14 -5.5 11.5 -3 C8.5 -3.5 6 -6 7 -9.5 Z"/>' +
+      '<path fill="' + dCol + '" d="M-8.5 -9 Q-4 -6.5 -0.5 -9 C0.5 -5.5 -2 -2.5 -5 -2.5 C-8 -2.8 -9.5 -5.5 -8.5 -9 Z"/>' +
+      '<path fill="' + dCol + '" d="M8.5 -9 Q4 -6.5 0.5 -9 C-0.5 -5.5 2 -2.5 5 -2.5 C8 -2.8 9.5 -5.5 8.5 -9 Z"/>' +
+      '<path fill="' + dCol + '" d="M-9 -2.5 C-14.5 -1.5 -16 3 -13 5.5 C-9.5 4.8 -7.5 1.5 -9 -2.5 Z"/>' +
+      '<path fill="' + dCol + '" d="M9 -2.5 C14.5 -1.5 16 3 13 5.5 C9.5 4.8 7.5 1.5 9 -2.5 Z"/>' +
+      '<path fill="' + dCol + '" d="M-10.5 -2 Q-6 0.2 -2.5 -2 C-2 1.8 -4.5 4.5 -7.5 4.5 C-10 4.2 -11.2 1.5 -10.5 -2 Z"/>' +
+      '<path fill="' + dCol + '" d="M10.5 -2 Q6 0.2 2.5 -2 C2 1.8 4.5 4.5 7.5 4.5 C10 4.2 11.2 1.5 10.5 -2 Z"/>' +
+      '<path fill="' + bCol + '" d="M-4.8 -4.2 Q0 -2 4.8 -4.2 C5.2 -0.2 3.2 2.6 0 2.8 C-3.2 2.6 -5.2 -0.2 -4.8 -4.2 Z"/>' +
+      '<path fill="' + dCol + '" d="M-8.5 4.5 C-14 6 -14.8 10.5 -11.5 12.5 C-8.2 11.5 -7 8 -8.5 4.5 Z"/>' +
+      '<path fill="' + dCol + '" d="M8.5 4.5 C14 6 14.8 10.5 11.5 12.5 C8.2 11.5 7 8 8.5 4.5 Z"/>' +
+      '<path fill="' + bCol + '" d="M-9.5 4.8 Q-5 7 -1.5 4.8 C-1 8.5 -3.5 11.2 -6.5 11 C-9 10.8 -10.2 8.2 -9.5 4.8 Z"/>' +
+      '<path fill="' + bCol + '" d="M9.5 4.8 Q5 7 1.5 4.8 C1 8.5 3.5 11.2 6.5 11 C9 10.8 10.2 8.2 9.5 4.8 Z"/>' +
+      '<path fill="' + bCol + '" d="M-4.6 2.5 Q0 4.8 4.6 2.5 C5 6.5 3 9.2 0 9.5 C-3 9.2 -5 6.5 -4.6 2.5 Z"/>' +
+      '<path fill="' + dCol + '" d="M-6.5 11.5 C-11 13 -11.2 17 -8 18.5 C-5.2 17.5 -4.5 14.5 -6.5 11.5 Z"/>' +
+      '<path fill="' + dCol + '" d="M6.5 11.5 C11 13 11.2 17 8 18.5 C5.2 17.5 4.5 14.5 6.5 11.5 Z"/>' +
+      '<path fill="' + bCol + '" d="M-4.8 9.2 Q0 11.5 4.8 9.2 C5 13 3 15.8 0 16 C-3 15.8 -5 13 -4.8 9.2 Z"/>' +
+      '<path fill="' + dCol + '" d="M-7 11.2 Q-3.5 13.2 -0.5 11.2 C0 14.5 -2 17 -4.5 17 C-6.8 16.8 -7.8 14.2 -7 11.2 Z"/>' +
+      '<path fill="' + dCol + '" d="M7 11.2 Q3.5 13.2 0.5 11.2 C0 14.5 2 17 4.5 17 C6.8 16.8 7.8 14.2 7 11.2 Z"/>' +
+      '<path fill="' + dCol + '" d="M-5 16.8 Q-2 18.5 0 16.5 C-0.2 20 -2.5 22 -4.8 21.2 C-6.2 20.5 -6 18.2 -5 16.8 Z"/>' +
+      '<path fill="' + dCol + '" d="M5 16.8 Q2 18.5 0 16.5 C0.2 20 2.5 22 4.8 21.2 C6.2 20.5 6 18.2 5 16.8 Z"/>' +
+      '<path fill="' + bCol + '" d="M-3 15.8 Q0 17.5 3 15.8 C3.4 19.5 1.8 22.8 0 23.2 C-1.8 22.8 -3.4 19.5 -3 15.8 Z"/>' +
       "</g>" +
-      (woodcut
-        ? ""
-        : '<g fill="none" stroke="' +
-          hCol +
-          '" stroke-width="0.95" stroke-linecap="round" opacity="0.82">' +
-          '<path d="M-10.5 -11.5 L-8 -8"/><path d="M10.5 -11.5 L8 -8"/>' +
-          '<path d="M-15 -4.5 L-12.5 -0.2"/><path d="M15 -4.5 L12.5 -0.2"/>' +
-          '<path d="M-17 3 L-14 7.2"/><path d="M17 3 L14 7.2"/>' +
-          '<path d="M-13.5 11 L-10.5 14.8"/><path d="M13.5 11 L10.5 14.8"/>' +
-          '<path d="M-4 4 L0 5.5 L4 4"/><path d="M-4.5 10.5 L0 12.2 L4.5 10.5"/>' +
-          "</g>") +
-      "</g>" +
-      '<g transform="translate(80 55) rotate(-20)">' +
-      '<ellipse cx="0" cy="0" rx="5.5" ry="11.5" fill="' +
-      fCol +
-      '"/>' +
-      '<g fill="' +
-      bCol +
-      '" stroke="' +
-      (woodcut ? hCol : fCol) +
-      '" stroke-width="1.1" stroke-linejoin="round">' +
-      '<path d="M-1.5 -12.5 L-9 -8.5 L-6.5 -4.5 L-0.5 -7.5 Z"/><path d="M1.5 -12.5 L9 -8.5 L6.5 -4.5 L0.5 -7.5 Z"/>' +
-      '<path d="M-4 -10 L0 -14 L4 -10 L2.5 -6 L-2.5 -6 Z"/>' +
-      '<path d="M-4 -5.5 L-13.5 -1 L-10.5 3.5 L-2.5 -0.5 Z"/><path d="M4 -5.5 L13.5 -1 L10.5 3.5 L2.5 -0.5 Z"/>' +
-      '<path d="M-5 -4 L0 -7 L5 -4 L3.5 1.5 L-3.5 1.5 Z"/>' +
-      '<path d="M-4 1.5 L-12.5 5.5 L-9.5 10 L-2.5 5.5 Z"/><path d="M4 1.5 L12.5 5.5 L9.5 10 L2.5 5.5 Z"/>' +
-      '<path d="M-4.5 2.5 L0 -0.5 L4.5 2.5 L3 8 L-3 8 Z"/>' +
-      '<path d="M-3 8 L-7.5 12.5 L-4 14.5 L-0.5 10.5 Z"/><path d="M3 8 L7.5 12.5 L4 14.5 L0.5 10.5 Z"/>' +
-      '<path d="M-2.8 9.5 L0 16 L2.8 9.5 L0 7.5 Z"/>' +
-      "</g>" +
-      (woodcut
-        ? ""
-        : '<g fill="none" stroke="' +
-          hCol +
-          '" stroke-width="0.9" stroke-linecap="round" opacity="0.82">' +
-          '<path d="M-12.5 -0.8 L-10 3"/><path d="M12.5 -0.8 L10 3"/>' +
-          '<path d="M-11.5 5.8 L-9 9.2"/><path d="M11.5 5.8 L9 9.2"/>' +
-          '<path d="M-3.5 0.5 L0 2 L3.5 0.5"/><path d="M-3 6.5 L0 8 L3 6.5"/>' +
-          "</g>") +
+      '<g transform="translate(80 56) rotate(-19)" stroke="' +
+      hCol +
+      '" stroke-width="1.2" stroke-linejoin="round">' +
+      '<path fill="' + dCol + '" d="M-7 -9 C-7 -12.5 -2.8 -13.2 0 -12 C-0.8 -9 -3.5 -7.5 -7 -9 Z"/>' +
+      '<path fill="' + dCol + '" d="M7 -9 C7 -12.5 2.8 -13.2 0 -12 C0.8 -9 3.5 -7.5 7 -9 Z"/>' +
+      '<path fill="' + dCol + '" d="M-3.6 -10.5 Q0 -14.5 3.6 -10.5 C3.8 -7.5 2 -6 0 -6 C-2 -6 -3.8 -7.5 -3.6 -10.5 Z"/>' +
+      '<path fill="' + dCol + '" d="M-5.8 -6.5 C-10 -6.2 -11.5 -3 -9.2 -0.8 C-6.8 -1.2 -5 -3.5 -5.8 -6.5 Z"/>' +
+      '<path fill="' + dCol + '" d="M5.8 -6.5 C10 -6.2 11.5 -3 9.2 -0.8 C6.8 -1.2 5 -3.5 5.8 -6.5 Z"/>' +
+      '<path fill="' + dCol + '" d="M-6.8 -6.2 Q-3.2 -4.2 -0.4 -6.2 C0.2 -3.2 -1.6 -0.8 -4 -0.8 C-6.4 -1 -7.5 -3.4 -6.8 -6.2 Z"/>' +
+      '<path fill="' + dCol + '" d="M6.8 -6.2 Q3.2 -4.2 0.4 -6.2 C-0.2 -3.2 1.6 -0.8 4 -0.8 C6.4 -1 7.5 -3.4 6.8 -6.2 Z"/>' +
+      '<path fill="' + dCol + '" d="M-6.8 -0.8 C-11.2 0.2 -12.2 4 -9.6 5.8 C-7 5.2 -5.5 2.4 -6.8 -0.8 Z"/>' +
+      '<path fill="' + dCol + '" d="M6.8 -0.8 C11.2 0.2 12.2 4 9.6 5.8 C7 5.2 5.5 2.4 6.8 -0.8 Z"/>' +
+      '<path fill="' + bCol + '" d="M-7.8 -0.6 Q-4 1.2 -1.4 -0.6 C-1 2.6 -3 4.8 -5.4 4.8 C-7.5 4.5 -8.5 2.2 -7.8 -0.6 Z"/>' +
+      '<path fill="' + bCol + '" d="M7.8 -0.6 Q4 1.2 1.4 -0.6 C1 2.6 3 4.8 5.4 4.8 C7.5 4.5 8.5 2.2 7.8 -0.6 Z"/>' +
+      '<path fill="' + bCol + '" d="M-3.8 -2.2 Q0 -0.4 3.8 -2.2 C4.2 1 2.6 3.2 0 3.4 C-2.6 3.2 -4.2 1 -3.8 -2.2 Z"/>' +
+      '<path fill="' + dCol + '" d="M-5.5 5.2 C-9.2 6.4 -9.6 9.8 -7 11.2 C-4.6 10.4 -4 7.8 -5.5 5.2 Z"/>' +
+      '<path fill="' + dCol + '" d="M5.5 5.2 C9.2 6.4 9.6 9.8 7 11.2 C4.6 10.4 4 7.8 5.5 5.2 Z"/>' +
+      '<path fill="' + bCol + '" d="M-3.8 3.2 Q0 5 3.8 3.2 C4 6.4 2.4 8.6 0 8.8 C-2.4 8.6 -4 6.4 -3.8 3.2 Z"/>' +
+      '<path fill="' + dCol + '" d="M-5.6 5 Q-2.8 6.6 -0.4 5 C0 7.8 -1.6 9.8 -3.6 9.8 C-5.4 9.6 -6.2 7.5 -5.6 5 Z"/>' +
+      '<path fill="' + dCol + '" d="M5.6 5 Q2.8 6.6 0.4 5 C0 7.8 1.6 9.8 3.6 9.8 C5.4 9.6 6.2 7.5 5.6 5 Z"/>' +
+      '<path fill="' + dCol + '" d="M-3.8 9.6 Q-1.5 11 0 9.4 C-0.2 12.2 -2 13.8 -3.8 13 C-4.8 12.4 -4.6 10.8 -3.8 9.6 Z"/>' +
+      '<path fill="' + dCol + '" d="M3.8 9.6 Q1.5 11 0 9.4 C0.2 12.2 2 13.8 3.8 13 C4.8 12.4 4.6 10.8 3.8 9.6 Z"/>' +
+      '<path fill="' + bCol + '" d="M-2.4 8.8 Q0 10.2 2.4 8.8 C2.7 11.8 1.4 14.4 0 14.8 C-1.4 14.4 -2.7 11.8 -2.4 8.8 Z"/>' +
       "</g></svg>"
     );
   };

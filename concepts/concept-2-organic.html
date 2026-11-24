@@ -48,7 +48,7 @@
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 10px 18px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -301,8 +301,8 @@
           </div>
         </div>
         <div class="woodland-panel">
-          <!-- Custom SVG woodland scenic artwork inspired by Rolling Woods' pine trees -->
-          <svg viewBox="0 0 420 260" width="100%" role="img" aria-label="Illustrated pine hills and neighborhood rooftops in Rolling Woods">
+          <!-- Custom SVG Sterling neighborhood artwork featuring Oak, Maple, Crepe Myrtle & Pine trees -->
+          <svg viewBox="0 0 420 260" width="100%" role="img" aria-label="Rolling Woods homes framed by mature oak, maple, crepe myrtle, and pine trees">
             <defs>
               <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#DCE6D8"/>
@@ -310,34 +310,67 @@
               </linearGradient>
             </defs>
             <rect width="420" height="260" rx="18" fill="url(#skyGrad)"/>
-            <circle cx="332" cy="64" r="30" fill="#F2DEC1" opacity="0.9"/>
-            <path d="M0 190 Q110 138 220 176 T420 165 L420 260 L0 260 Z" fill="#C7D4BE"/>
-            <path d="M0 212 Q140 168 270 202 T420 194 L420 260 L0 260 Z" fill="#8E9E7F"/>
-            <!-- Stylized Pine Silhouettes -->
-            <g fill="#2E4A36">
-              <polygon points="56,112 36,192 76,192"/>
-              <polygon points="56,142 32,208 80,208"/>
-              <polygon points="108,128 92,196 124,196"/>
-              <polygon points="354,104 330,192 378,192"/>
-              <polygon points="354,136 326,210 382,210"/>
+            <circle cx="298" cy="56" r="24" fill="#F2DEC1" opacity="0.95"/>
+            <!-- Soft hillside & distant pine silhouettes -->
+            <path d="M0 190 Q110 144 220 176 T420 168 L420 260 L0 260 Z" fill="#C7D4BE"/>
+            <g fill="#2E4A36" opacity="0.72">
+              <polygon points="154,126 140,180 168,180"/>
+              <polygon points="228,120 214,176 242,176"/>
+              <polygon points="392,132 378,182 406,182"/>
             </g>
-            <!-- Neighborhood homes nestled among pines -->
-            <g transform="translate(155 154)">
-              <polygon points="38,0 0,28 76,28" fill="#7C4D2B"/>
-              <rect x="8" y="28" width="60" height="36" rx="2" fill="#FAF6F0" stroke="#231F1D" stroke-width="1.5"/>
-              <rect x="20" y="38" width="14" height="14" fill="#8E9E7F"/>
-              <rect x="44" y="40" width="12" height="24" fill="#7C4D2B"/>
+            <path d="M0 214 Q140 178 270 206 T420 198 L420 260 L0 260 Z" fill="#8E9E7F" opacity="0.48"/>
+
+            <!-- Large Broad-Canopy Oak Tree (Left) -->
+            <g aria-label="Mature Oak Tree">
+              <path d="M56 226 C58 192 58 164 56 144 L44 122 L51 119 L61 137 L74 118 L80 122 L66 145 C65 166 66 194 69 226 Z" fill="#4E3726"/>
+              <circle cx="34" cy="118" r="27" fill="#2E4A36"/>
+              <circle cx="62" cy="96" r="34" fill="#43664A"/>
+              <circle cx="92" cy="116" r="26" fill="#2E4A36"/>
+              <circle cx="48" cy="124" r="22" fill="#527355"/>
+              <circle cx="76" cy="122" r="22" fill="#6B8765"/>
             </g>
-            <g transform="translate(244 166)">
-              <polygon points="30,0 0,22 60,22" fill="#231F1D"/>
-              <rect x="6" y="22" width="48" height="28" rx="2" fill="#EFE8DC" stroke="#231F1D" stroke-width="1.5"/>
-              <rect x="16" y="30" width="11" height="11" fill="#2E4A36"/>
-              <rect x="34" y="32" width="10" height="18" fill="#7C4D2B"/>
+
+            <!-- Large Graceful Maple Tree (Right-Rear) -->
+            <g aria-label="Maple Tree">
+              <path d="M332 224 C334 188 334 162 332 142 L320 120 L326 117 L336 135 L348 115 L354 118 L341 143 C340 164 341 190 344 224 Z" fill="#4E3726"/>
+              <circle cx="312" cy="112" r="24" fill="#7C4D2B"/>
+              <circle cx="340" cy="90" r="30" fill="#A36A3E"/>
+              <circle cx="366" cy="112" r="23" fill="#7C4D2B"/>
+              <circle cx="328" cy="118" r="20" fill="#96613A"/>
+              <circle cx="352" cy="118" r="19" fill="#C48C56"/>
             </g>
-            <path d="M0 230 Q180 212 420 234 L420 260 L0 260 Z" fill="#2E4A36"/>
+
+            <!-- Neighborhood homes nestled among trees -->
+            <g transform="translate(126 154)">
+              <polygon points="40,0 0,29 80,29" fill="#7C4D2B"/>
+              <rect x="8" y="29" width="64" height="36" rx="2" fill="#FAF6F0" stroke="#231F1D" stroke-width="1.5"/>
+              <rect x="20" y="39" width="14" height="14" fill="#8E9E7F"/>
+              <rect x="46" y="41" width="12" height="24" fill="#7C4D2B"/>
+            </g>
+            <g transform="translate(226 165)">
+              <polygon points="32,0 0,24 64,24" fill="#231F1D"/>
+              <rect x="6" y="24" width="52" height="30" rx="2" fill="#EFE8DC" stroke="#231F1D" stroke-width="1.5"/>
+              <rect x="16" y="32" width="12" height="12" fill="#2E4A36"/>
+              <rect x="36" y="34" width="10" height="20" fill="#7C4D2B"/>
+            </g>
+
+            <!-- Multi-Stem Flowering Crepe Myrtle (Foreground Right Yard) -->
+            <g aria-label="Crepe Myrtle Tree">
+              <path d="M294 232 Q290 206 282 186 M297 232 Q297 204 297 182 M300 232 Q305 206 312 187" fill="none" stroke="#786657" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="281" cy="182" r="14" fill="#43664A"/>
+              <circle cx="297" cy="174" r="16" fill="#2E4A36"/>
+              <circle cx="313" cy="183" r="13" fill="#527355"/>
+              <circle cx="277" cy="178" r="5" fill="#C98A86"/>
+              <circle cx="292" cy="166" r="5.5" fill="#E3B8B2"/>
+              <circle cx="304" cy="172" r="5" fill="#C98A86"/>
+              <circle cx="316" cy="180" r="4.5" fill="#E3B8B2"/>
+              <circle cx="286" cy="183" r="4" fill="#E3B8B2"/>
+            </g>
+
+            <path d="M0 232 Q180 216 420 234 L420 260 L0 260 Z" fill="#2E4A36"/>
           </svg>
           <div class="woodland-caption">
-            <span><strong>Rolling Woods</strong> &bull; Sterling, VA</span>
+            <span><strong>Rolling Woods</strong> &bull; Oak, Maple, Crepe Myrtle &amp; Pine Canopy</span>
             <span>PO Box 753 &bull; board@rollingwoodshoa.org</span>
           </div>
         </div>
@@ -446,7 +479,7 @@
   <script>
     (function () {
       window.renderPrototypeBar("c2", "../");
-      document.getElementById("header-logo").innerHTML = window.renderRwhoaLogo({ size: 46 });
+      document.getElementById("header-logo").innerHTML = window.renderRwhoaLogo({ size: 60 });
       document.getElementById("hero-watermark").innerHTML = window.renderRwhoaLogo({ size: 440, pine: "#2E4A36", bark: "#7C4D2B", frame: "#2E4A36" });
 
       var toggle = document.getElementById("mobile-toggle");
