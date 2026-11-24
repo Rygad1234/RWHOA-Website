@@ -53,69 +53,69 @@
   <g class="pine-cones">
     <!-- Larger hanging left pinecone -->
     <g transform="translate(41 70) rotate(23)">
-      <g stroke="var(--logo-highlight, #F6F3EC)" stroke-width="1.3" stroke-linejoin="round">
+      <g stroke="var(--logo-cone-stroke, #16120E)" stroke-width="1.45" stroke-linejoin="round">
         <!-- Row 1: Crown -->
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-9 -12 C-9 -16 -3.5 -17 0 -15.5 C-1 -12 -4.5 -10 -9 -12 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M9 -12 C9 -16 3.5 -17 0 -15.5 C1 -12 4.5 -10 9 -12 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-4.5 -14 Q0 -19 4.5 -14 C4.8 -10.5 2.5 -8.5 0 -8.5 C-2.5 -8.5 -4.8 -10.5 -4.5 -14 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-9 -12 C-9 -16 -3.5 -17 0 -15.5 C-1 -12 -4.5 -10 -9 -12 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M9 -12 C9 -16 3.5 -17 0 -15.5 C1 -12 4.5 -10 9 -12 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-4.5 -14 Q0 -19 4.5 -14 C4.8 -10.5 2.5 -8.5 0 -8.5 C-2.5 -8.5 -4.8 -10.5 -4.5 -14 Z"/>
         <!-- Row 2: Upper open plates -->
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-7 -9.5 C-12 -9.5 -14 -5.5 -11.5 -3 C-8.5 -3.5 -6 -6 -7 -9.5 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M7 -9.5 C12 -9.5 14 -5.5 11.5 -3 C8.5 -3.5 6 -6 7 -9.5 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-8.5 -9 Q-4 -6.5 -0.5 -9 C0.5 -5.5 -2 -2.5 -5 -2.5 C-8 -2.8 -9.5 -5.5 -8.5 -9 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M8.5 -9 Q4 -6.5 0.5 -9 C-0.5 -5.5 2 -2.5 5 -2.5 C8 -2.8 9.5 -5.5 8.5 -9 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-7 -9.5 C-12 -9.5 -14 -5.5 -11.5 -3 C-8.5 -3.5 -6 -6 -7 -9.5 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M7 -9.5 C12 -9.5 14 -5.5 11.5 -3 C8.5 -3.5 6 -6 7 -9.5 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-8.5 -9 Q-4 -6.5 -0.5 -9 C0.5 -5.5 -2 -2.5 -5 -2.5 C-8 -2.8 -9.5 -5.5 -8.5 -9 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M8.5 -9 Q4 -6.5 0.5 -9 C-0.5 -5.5 2 -2.5 5 -2.5 C8 -2.8 9.5 -5.5 8.5 -9 Z"/>
         <!-- Row 3: Upper-mid flared rounded plates -->
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-9 -2.5 C-14.5 -1.5 -16 3 -13 5.5 C-9.5 4.8 -7.5 1.5 -9 -2.5 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M9 -2.5 C14.5 -1.5 16 3 13 5.5 C9.5 4.8 7.5 1.5 9 -2.5 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-10.5 -2 Q-6 0.2 -2.5 -2 C-2 1.8 -4.5 4.5 -7.5 4.5 C-10 4.2 -11.2 1.5 -10.5 -2 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M10.5 -2 Q6 0.2 2.5 -2 C2 1.8 4.5 4.5 7.5 4.5 C10 4.2 11.2 1.5 10.5 -2 Z"/>
-        <path fill="var(--logo-bark, #7A4E2D)" d="M-4.8 -4.2 Q0 -2 4.8 -4.2 C5.2 -0.2 3.2 2.6 0 2.8 C-3.2 2.6 -5.2 -0.2 -4.8 -4.2 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-9 -2.5 C-14.5 -1.5 -16 3 -13 5.5 C-9.5 4.8 -7.5 1.5 -9 -2.5 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M9 -2.5 C14.5 -1.5 16 3 13 5.5 C9.5 4.8 7.5 1.5 9 -2.5 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-10.5 -2 Q-6 0.2 -2.5 -2 C-2 1.8 -4.5 4.5 -7.5 4.5 C-10 4.2 -11.2 1.5 -10.5 -2 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M10.5 -2 Q6 0.2 2.5 -2 C2 1.8 4.5 4.5 7.5 4.5 C10 4.2 11.2 1.5 10.5 -2 Z"/>
+        <path fill="var(--logo-bark, #8E5A31)" d="M-4.8 -4.2 Q0 -2 4.8 -4.2 C5.2 -0.2 3.2 2.6 0 2.8 C-3.2 2.6 -5.2 -0.2 -4.8 -4.2 Z"/>
         <!-- Row 4: Lower-mid flared rounded plates -->
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-8.5 4.5 C-14 6 -14.8 10.5 -11.5 12.5 C-8.2 11.5 -7 8 -8.5 4.5 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M8.5 4.5 C14 6 14.8 10.5 11.5 12.5 C8.2 11.5 7 8 8.5 4.5 Z"/>
-        <path fill="var(--logo-bark, #7A4E2D)" d="M-9.5 4.8 Q-5 7 -1.5 4.8 C-1 8.5 -3.5 11.2 -6.5 11 C-9 10.8 -10.2 8.2 -9.5 4.8 Z"/>
-        <path fill="var(--logo-bark, #7A4E2D)" d="M9.5 4.8 Q5 7 1.5 4.8 C1 8.5 3.5 11.2 6.5 11 C9 10.8 10.2 8.2 9.5 4.8 Z"/>
-        <path fill="var(--logo-bark, #7A4E2D)" d="M-4.6 2.5 Q0 4.8 4.6 2.5 C5 6.5 3 9.2 0 9.5 C-3 9.2 -5 6.5 -4.6 2.5 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-8.5 4.5 C-14 6 -14.8 10.5 -11.5 12.5 C-8.2 11.5 -7 8 -8.5 4.5 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M8.5 4.5 C14 6 14.8 10.5 11.5 12.5 C8.2 11.5 7 8 8.5 4.5 Z"/>
+        <path fill="var(--logo-bark, #8E5A31)" d="M-9.5 4.8 Q-5 7 -1.5 4.8 C-1 8.5 -3.5 11.2 -6.5 11 C-9 10.8 -10.2 8.2 -9.5 4.8 Z"/>
+        <path fill="var(--logo-bark, #8E5A31)" d="M9.5 4.8 Q5 7 1.5 4.8 C1 8.5 3.5 11.2 6.5 11 C9 10.8 10.2 8.2 9.5 4.8 Z"/>
+        <path fill="var(--logo-bark, #8E5A31)" d="M-4.6 2.5 Q0 4.8 4.6 2.5 C5 6.5 3 9.2 0 9.5 C-3 9.2 -5 6.5 -4.6 2.5 Z"/>
         <!-- Row 5: Tapering rounded plates -->
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-6.5 11.5 C-11 13 -11.2 17 -8 18.5 C-5.2 17.5 -4.5 14.5 -6.5 11.5 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M6.5 11.5 C11 13 11.2 17 8 18.5 C5.2 17.5 4.5 14.5 6.5 11.5 Z"/>
-        <path fill="var(--logo-bark, #7A4E2D)" d="M-4.8 9.2 Q0 11.5 4.8 9.2 C5 13 3 15.8 0 16 C-3 15.8 -5 13 -4.8 9.2 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-7 11.2 Q-3.5 13.2 -0.5 11.2 C0 14.5 -2 17 -4.5 17 C-6.8 16.8 -7.8 14.2 -7 11.2 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M7 11.2 Q3.5 13.2 0.5 11.2 C0 14.5 2 17 4.5 17 C6.8 16.8 7.8 14.2 7 11.2 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-6.5 11.5 C-11 13 -11.2 17 -8 18.5 C-5.2 17.5 -4.5 14.5 -6.5 11.5 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M6.5 11.5 C11 13 11.2 17 8 18.5 C5.2 17.5 4.5 14.5 6.5 11.5 Z"/>
+        <path fill="var(--logo-bark, #8E5A31)" d="M-4.8 9.2 Q0 11.5 4.8 9.2 C5 13 3 15.8 0 16 C-3 15.8 -5 13 -4.8 9.2 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-7 11.2 Q-3.5 13.2 -0.5 11.2 C0 14.5 -2 17 -4.5 17 C-6.8 16.8 -7.8 14.2 -7 11.2 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M7 11.2 Q3.5 13.2 0.5 11.2 C0 14.5 2 17 4.5 17 C6.8 16.8 7.8 14.2 7 11.2 Z"/>
         <!-- Row 6: Rounded clustered apex -->
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-5 16.8 Q-2 18.5 0 16.5 C-0.2 20 -2.5 22 -4.8 21.2 C-6.2 20.5 -6 18.2 -5 16.8 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M5 16.8 Q2 18.5 0 16.5 C0.2 20 2.5 22 4.8 21.2 C6.2 20.5 6 18.2 5 16.8 Z"/>
-        <path fill="var(--logo-bark, #7A4E2D)" d="M-3 15.8 Q0 17.5 3 15.8 C3.4 19.5 1.8 22.8 0 23.2 C-1.8 22.8 -3.4 19.5 -3 15.8 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-5 16.8 Q-2 18.5 0 16.5 C-0.2 20 -2.5 22 -4.8 21.2 C-6.2 20.5 -6 18.2 -5 16.8 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M5 16.8 Q2 18.5 0 16.5 C0.2 20 2.5 22 4.8 21.2 C6.2 20.5 6 18.2 5 16.8 Z"/>
+        <path fill="var(--logo-bark, #8E5A31)" d="M-3 15.8 Q0 17.5 3 15.8 C3.4 19.5 1.8 22.8 0 23.2 C-1.8 22.8 -3.4 19.5 -3 15.8 Z"/>
       </g>
     </g>
 
     <!-- Smaller angled right pinecone -->
     <g transform="translate(80 56) rotate(-19)">
-      <g stroke="var(--logo-highlight, #F6F3EC)" stroke-width="1.2" stroke-linejoin="round">
+      <g stroke="var(--logo-cone-stroke, #16120E)" stroke-width="1.35" stroke-linejoin="round">
         <!-- Row 1: Crown -->
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-7 -9 C-7 -12.5 -2.8 -13.2 0 -12 C-0.8 -9 -3.5 -7.5 -7 -9 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M7 -9 C7 -12.5 2.8 -13.2 0 -12 C0.8 -9 3.5 -7.5 7 -9 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-3.6 -10.5 Q0 -14.5 3.6 -10.5 C3.8 -7.5 2 -6 0 -6 C-2 -6 -3.8 -7.5 -3.6 -10.5 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-7 -9 C-7 -12.5 -2.8 -13.2 0 -12 C-0.8 -9 -3.5 -7.5 -7 -9 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M7 -9 C7 -12.5 2.8 -13.2 0 -12 C0.8 -9 3.5 -7.5 7 -9 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-3.6 -10.5 Q0 -14.5 3.6 -10.5 C3.8 -7.5 2 -6 0 -6 C-2 -6 -3.8 -7.5 -3.6 -10.5 Z"/>
         <!-- Row 2: Upper open plates -->
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-5.8 -6.5 C-10 -6.2 -11.5 -3 -9.2 -0.8 C-6.8 -1.2 -5 -3.5 -5.8 -6.5 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M5.8 -6.5 C10 -6.2 11.5 -3 9.2 -0.8 C6.8 -1.2 5 -3.5 5.8 -6.5 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-6.8 -6.2 Q-3.2 -4.2 -0.4 -6.2 C0.2 -3.2 -1.6 -0.8 -4 -0.8 C-6.4 -1 -7.5 -3.4 -6.8 -6.2 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M6.8 -6.2 Q3.2 -4.2 0.4 -6.2 C-0.2 -3.2 1.6 -0.8 4 -0.8 C6.4 -1 7.5 -3.4 6.8 -6.2 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-5.8 -6.5 C-10 -6.2 -11.5 -3 -9.2 -0.8 C-6.8 -1.2 -5 -3.5 -5.8 -6.5 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M5.8 -6.5 C10 -6.2 11.5 -3 9.2 -0.8 C6.8 -1.2 5 -3.5 5.8 -6.5 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-6.8 -6.2 Q-3.2 -4.2 -0.4 -6.2 C0.2 -3.2 -1.6 -0.8 -4 -0.8 C-6.4 -1 -7.5 -3.4 -6.8 -6.2 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M6.8 -6.2 Q3.2 -4.2 0.4 -6.2 C-0.2 -3.2 1.6 -0.8 4 -0.8 C6.4 -1 7.5 -3.4 6.8 -6.2 Z"/>
         <!-- Row 3: Mid flared rounded plates -->
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-6.8 -0.8 C-11.2 0.2 -12.2 4 -9.6 5.8 C-7 5.2 -5.5 2.4 -6.8 -0.8 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M6.8 -0.8 C11.2 0.2 12.2 4 9.6 5.8 C7 5.2 5.5 2.4 6.8 -0.8 Z"/>
-        <path fill="var(--logo-bark, #7A4E2D)" d="M-7.8 -0.6 Q-4 1.2 -1.4 -0.6 C-1 2.6 -3 4.8 -5.4 4.8 C-7.5 4.5 -8.5 2.2 -7.8 -0.6 Z"/>
-        <path fill="var(--logo-bark, #7A4E2D)" d="M7.8 -0.6 Q4 1.2 1.4 -0.6 C1 2.6 3 4.8 5.4 4.8 C7.5 4.5 8.5 2.2 7.8 -0.6 Z"/>
-        <path fill="var(--logo-bark, #7A4E2D)" d="M-3.8 -2.2 Q0 -0.4 3.8 -2.2 C4.2 1 2.6 3.2 0 3.4 C-2.6 3.2 -4.2 1 -3.8 -2.2 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-6.8 -0.8 C-11.2 0.2 -12.2 4 -9.6 5.8 C-7 5.2 -5.5 2.4 -6.8 -0.8 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M6.8 -0.8 C11.2 0.2 12.2 4 9.6 5.8 C7 5.2 5.5 2.4 6.8 -0.8 Z"/>
+        <path fill="var(--logo-bark, #8E5A31)" d="M-7.8 -0.6 Q-4 1.2 -1.4 -0.6 C-1 2.6 -3 4.8 -5.4 4.8 C-7.5 4.5 -8.5 2.2 -7.8 -0.6 Z"/>
+        <path fill="var(--logo-bark, #8E5A31)" d="M7.8 -0.6 Q4 1.2 1.4 -0.6 C1 2.6 3 4.8 5.4 4.8 C7.5 4.5 8.5 2.2 7.8 -0.6 Z"/>
+        <path fill="var(--logo-bark, #8E5A31)" d="M-3.8 -2.2 Q0 -0.4 3.8 -2.2 C4.2 1 2.6 3.2 0 3.4 C-2.6 3.2 -4.2 1 -3.8 -2.2 Z"/>
         <!-- Row 4: Lower rounded plates -->
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-5.5 5.2 C-9.2 6.4 -9.6 9.8 -7 11.2 C-4.6 10.4 -4 7.8 -5.5 5.2 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M5.5 5.2 C9.2 6.4 9.6 9.8 7 11.2 C4.6 10.4 4 7.8 5.5 5.2 Z"/>
-        <path fill="var(--logo-bark, #7A4E2D)" d="M-3.8 3.2 Q0 5 3.8 3.2 C4 6.4 2.4 8.6 0 8.8 C-2.4 8.6 -4 6.4 -3.8 3.2 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-5.6 5 Q-2.8 6.6 -0.4 5 C0 7.8 -1.6 9.8 -3.6 9.8 C-5.4 9.6 -6.2 7.5 -5.6 5 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M5.6 5 Q2.8 6.6 0.4 5 C0 7.8 1.6 9.8 3.6 9.8 C5.4 9.6 6.2 7.5 5.6 5 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-5.5 5.2 C-9.2 6.4 -9.6 9.8 -7 11.2 C-4.6 10.4 -4 7.8 -5.5 5.2 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M5.5 5.2 C9.2 6.4 9.6 9.8 7 11.2 C4.6 10.4 4 7.8 5.5 5.2 Z"/>
+        <path fill="var(--logo-bark, #8E5A31)" d="M-3.8 3.2 Q0 5 3.8 3.2 C4 6.4 2.4 8.6 0 8.8 C-2.4 8.6 -4 6.4 -3.8 3.2 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-5.6 5 Q-2.8 6.6 -0.4 5 C0 7.8 -1.6 9.8 -3.6 9.8 C-5.4 9.6 -6.2 7.5 -5.6 5 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M5.6 5 Q2.8 6.6 0.4 5 C0 7.8 1.6 9.8 3.6 9.8 C5.4 9.6 6.2 7.5 5.6 5 Z"/>
         <!-- Row 5: Rounded apex -->
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M-3.8 9.6 Q-1.5 11 0 9.4 C-0.2 12.2 -2 13.8 -3.8 13 C-4.8 12.4 -4.6 10.8 -3.8 9.6 Z"/>
-        <path fill="var(--logo-cone-dark, #3E2716)" d="M3.8 9.6 Q1.5 11 0 9.4 C0.2 12.2 2 13.8 3.8 13 C4.8 12.4 4.6 10.8 3.8 9.6 Z"/>
-        <path fill="var(--logo-bark, #7A4E2D)" d="M-2.4 8.8 Q0 10.2 2.4 8.8 C2.7 11.8 1.4 14.4 0 14.8 C-1.4 14.4 -2.7 11.8 -2.4 8.8 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M-3.8 9.6 Q-1.5 11 0 9.4 C-0.2 12.2 -2 13.8 -3.8 13 C-4.8 12.4 -4.6 10.8 -3.8 9.6 Z"/>
+        <path fill="var(--logo-cone-dark, #5C381C)" d="M3.8 9.6 Q1.5 11 0 9.4 C0.2 12.2 2 13.8 3.8 13 C4.8 12.4 4.6 10.8 3.8 9.6 Z"/>
+        <path fill="var(--logo-bark, #8E5A31)" d="M-2.4 8.8 Q0 10.2 2.4 8.8 C2.7 11.8 1.4 14.4 0 14.8 C-1.4 14.4 -2.7 11.8 -2.4 8.8 Z"/>
       </g>
     </g>
   </g>

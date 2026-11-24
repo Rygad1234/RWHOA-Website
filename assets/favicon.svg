@@ -15,12 +15,12 @@
   <path d="M12 14 L16 11 L53 48 L49 52 Z" fill="#B07D4F"/>
   <!-- Curved scalloped hanging left pinecone -->
   <g transform="translate(23 37) rotate(23)">
-    <path d="M0 -9 C4.5 -9 7.5 -5.5 6.5 -2.8 C9 -1 9 2.8 6 4.6 C7 7.5 4.2 10.2 0 11.2 C-4.2 10.2 -7 7.5 -6 4.6 C-9 2.8 -9 -1 -6.5 -2.8 C-7.5 -5.5 -4.5 -9 0 -9 Z" fill="#8C5A32" stroke="#F6F3EC" stroke-width="1" stroke-linejoin="round"/>
-    <path d="M-4.5 -3 Q0 -0.8 4.5 -3 M-5.5 1.5 Q0 4 5.5 1.5 M-4 6 Q0 8.2 4 6" fill="none" stroke="#F6F3EC" stroke-width="0.95" stroke-linecap="round"/>
+    <path d="M0 -9 C4.5 -9 7.5 -5.5 6.5 -2.8 C9 -1 9 2.8 6 4.6 C7 7.5 4.2 10.2 0 11.2 C-4.2 10.2 -7 7.5 -6 4.6 C-9 2.8 -9 -1 -6.5 -2.8 C-7.5 -5.5 -4.5 -9 0 -9 Z" fill="#A86F40" stroke="#121614" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M-4.5 -3 Q0 -0.8 4.5 -3 M-5.5 1.5 Q0 4 5.5 1.5 M-4 6 Q0 8.2 4 6" fill="none" stroke="#121614" stroke-width="1" stroke-linecap="round"/>
   </g>
   <!-- Curved scalloped right pinecone -->
   <g transform="translate(43 29) rotate(-19)">
-    <path d="M0 -7.2 C3.6 -7.2 5.8 -4.4 5 -2.2 C7 -0.8 7 2.2 4.6 3.6 C5.4 6 3.2 8 0 8.8 C-3.2 8 -5.4 6 -4.6 3.6 C-7 2.2 -7 -0.8 -5 -2.2 C-5.8 -4.4 -3.6 -7.2 0 -7.2 Z" fill="#8C5A32" stroke="#F6F3EC" stroke-width="1" stroke-linejoin="round"/>
-    <path d="M-3.5 -1.8 Q0 0 3.5 -1.8 M-3.8 2.2 Q0 4.2 3.8 2.2" fill="none" stroke="#F6F3EC" stroke-width="0.9" stroke-linecap="round"/>
+    <path d="M0 -7.2 C3.6 -7.2 5.8 -4.4 5 -2.2 C7 -0.8 7 2.2 4.6 3.6 C5.4 6 3.2 8 0 8.8 C-3.2 8 -5.4 6 -4.6 3.6 C-7 2.2 -7 -0.8 -5 -2.2 C-5.8 -4.4 -3.6 -7.2 0 -7.2 Z" fill="#A86F40" stroke="#121614" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M-3.5 -1.8 Q0 0 3.5 -1.8 M-3.8 2.2 Q0 4.2 3.8 2.2" fill="none" stroke="#121614" stroke-width="0.95" stroke-linecap="round"/>
   </g>
 </svg>

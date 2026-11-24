@@ -250,14 +250,17 @@
     const size = opts.size || 64;
     const frame = opts.frame || "var(--logo-frame, #1A1D1B)";
     const pine = opts.pine || "var(--logo-pine, #1B3B2B)";
-    const bark = opts.bark || "var(--logo-bark, #6B4423)";
-    const coneDark = opts.coneDark || "var(--logo-cone-dark, #3E2716)";
+    const bark = opts.bark || "var(--logo-bark, #8E5A31)";
+    const coneDark = opts.coneDark || "var(--logo-cone-dark, #5C381C)";
+    const coneStroke = opts.coneStroke || "var(--logo-cone-stroke, #16120E)";
     const highlight = opts.highlight || "var(--logo-highlight, #F6F3EC)";
     const woodcut = Boolean(opts.woodcut);
     const fCol = woodcut ? "#141614" : frame;
     const pCol = woodcut ? "#141614" : pine;
-    const bCol = woodcut ? "#141614" : bark;
-    const dCol = woodcut ? "#141614" : coneDark;
+    const bCol = woodcut ? "#625A52" : bark;
+    const brCol = woodcut ? "#141614" : bark;
+    const dCol = woodcut ? "#3D3833" : coneDark;
+    const sCol = woodcut ? "#141614" : coneStroke;
     const hCol = woodcut ? "#F3EFE6" : highlight;
 
     return (
@@ -293,7 +296,7 @@
       '<path d="M77 73 C90 74, 101 76, 113 80"/>' +
       "</g></g>" +
       '<path d="M18 21 L24 18 L103 95 L98 100 Z" fill="' +
-      bCol +
+      brCol +
       '" stroke="' +
       fCol +
       '" stroke-width="1.2" stroke-linejoin="round"/>' +
@@ -303,8 +306,8 @@
       '<path d="M27 25 L35 33"/><path d="M44 42 L53 51"/><path d="M62 60 L72 70"/><path d="M81 79 L91 89"/>' +
       "</g>" +
       '<g transform="translate(41 70) rotate(23)" stroke="' +
-      hCol +
-      '" stroke-width="1.3" stroke-linejoin="round">' +
+      sCol +
+      '" stroke-width="1.45" stroke-linejoin="round">' +
       '<path fill="' + dCol + '" d="M-9 -12 C-9 -16 -3.5 -17 0 -15.5 C-1 -12 -4.5 -10 -9 -12 Z"/>' +
       '<path fill="' + dCol + '" d="M9 -12 C9 -16 3.5 -17 0 -15.5 C1 -12 4.5 -10 9 -12 Z"/>' +
       '<path fill="' + dCol + '" d="M-4.5 -14 Q0 -19 4.5 -14 C4.8 -10.5 2.5 -8.5 0 -8.5 C-2.5 -8.5 -4.8 -10.5 -4.5 -14 Z"/>' +
@@ -332,8 +335,8 @@
       '<path fill="' + bCol + '" d="M-3 15.8 Q0 17.5 3 15.8 C3.4 19.5 1.8 22.8 0 23.2 C-1.8 22.8 -3.4 19.5 -3 15.8 Z"/>' +
       "</g>" +
       '<g transform="translate(80 56) rotate(-19)" stroke="' +
-      hCol +
-      '" stroke-width="1.2" stroke-linejoin="round">' +
+      sCol +
+      '" stroke-width="1.35" stroke-linejoin="round">' +
       '<path fill="' + dCol + '" d="M-7 -9 C-7 -12.5 -2.8 -13.2 0 -12 C-0.8 -9 -3.5 -7.5 -7 -9 Z"/>' +
       '<path fill="' + dCol + '" d="M7 -9 C7 -12.5 2.8 -13.2 0 -12 C0.8 -9 3.5 -7.5 7 -9 Z"/>' +
       '<path fill="' + dCol + '" d="M-3.6 -10.5 Q0 -14.5 3.6 -10.5 C3.8 -7.5 2 -6 0 -6 C-2 -6 -3.8 -7.5 -3.6 -10.5 Z"/>' +
