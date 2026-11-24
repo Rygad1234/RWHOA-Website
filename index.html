@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rolling Woods HOA — Website Redesign &amp; Form Review Hub</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pine: #1B3B2B;
+      --pine-deep: #12281D;
+      --bark: #6B4423;
+      --birch: #F6F3EC;
+      --sage: #E4ECE4;
+      --border: #D7CFC0;
+      --ink: #1A1D1B;
+      --muted: #525B55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--birch);
+      color: var(--ink);
+      line-height: 1.58;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; margin-top: 0; line-height: 1.22; }
+    a { color: var(--pine); }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    .hub-hero {
+      background: linear-gradient(135deg, var(--pine-deep), var(--pine));
+      color: #F6F3EC;
+      border-radius: 14px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .hub-hero h1 { color: #fff; font-size: clamp(26px, 3.4vw, 38px); margin-bottom: 10px; }
+    .hub-hero p { color: #DCE5DC; margin: 0 0 18px; font-size: 15px; }
+    .logo-showcase {
+      background: #F6F3EC;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .logo-showcase strong { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--pine); display: block; }
+    .logo-showcase span { font-size: 12.5px; color: var(--muted); display: block; margin-top: 3px; }
+
+    .section-title { font-size: 26px; color: var(--pine); margin-bottom: 6px; }
+    .section-sub { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; }
+
+    .concepts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 34px; }
+    .concept-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(26, 29, 27, 0.04);
+    }
+    .concept-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .concept-num { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bark); }
+    .concept-card h3 { font-size: 22px; color: var(--pine); margin: 2px 0 6px; }
+    .swatches { display: flex; gap: 6px; align-items: center; }
+    .swatch { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.16); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 11.5px; font-weight: 600; background: var(--sage); color: var(--pine); padding: 3px 9px; border-radius: 999px; }
+
+    .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .tool-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--bark);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tool-card.pine { border-top-color: var(--pine); }
+    .tool-card h3 { font-size: 18px; color: var(--pine); margin-bottom: 4px; }
+    .tool-card p { font-size: 13px; color: var(--muted); margin: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      text-decoration: none;
+      background: var(--pine);
+      color: #fff;
+    }
+    .btn:hover { background: var(--pine-deep); }
+    .btn.bark { background: var(--bark); }
+    .btn.outline { background: #fff; color: var(--pine); border: 1px solid var(--border); }
+
+    @media (max-width: 960px) {
+      .hub-hero, .concepts-grid { grid-template-columns: 1fr; }
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="prototype-bar-mount"></div>
+
+  <div class="container">
+    <header class="hub-hero">
+      <div>
+        <span style="font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#B8D0BF;">Rolling Woods HOA &bull; Sterling, Virginia</span>
+        <h1>Website Redesign &amp; Form Review Hub</h1>
+        <p>Compare four distinct woodland visual concepts built around our vector-redrawn pine &amp; pinecone emblem, test the interactive ACC and $100 Virginia Resale Certificate forms, and review the Option A vs. Option C architecture guide.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="./concepts/concept-1-heritage.html" class="btn bark">Start with Concept 1 &rarr;</a>
+          <a href="./forms/acc-comparison.html" class="btn outline">Test ACC Forms (1 vs 4)</a>
+        </div>
+      </div>
+      <div class="logo-showcase">
+        <span id="hub-logo"></span>
+        <div>
+          <strong>Vector Pine &amp; Pinecone Emblem</strong>
+          <span>Redrawn crisp SVG replacing the stretched 504&times;196 banner graphic. Adapts cleanly across light, dark, and woodcut themes.</span>
+        </div>
+      </div>
+    </header>
+
+    <h2 class="section-title">1. Visual Design Concepts (Compare 1–4)</h2>
+    <p class="section-sub">Each concept has its own distinct layout, navigation style, typography, and woodland palette—and all four dynamically render the Add-On 5 Documents &amp; Meetings JSON manifests.</p>
+
+    <div class="concepts-grid">
+      <article class="concept-card">
+        <div>
+          <div class="concept-head">
+            <div>
+              <div class="concept-num">Concept 1</div>
+              <h3>Modern Heritage Woodland</h3>
+            </div>
+            <div class="swatches" title="Deep Pine, Pinecone Bark, Charcoal, Warm Birch, Sage Mist">
+              <span class="swatch" style="background:#1B3B2B;"></span>
+              <span class="swatch" style="background:#6B4423;"></span>
+              <span class="swatch" style="background:#1A1D1B;"></span>
+              <span class="swatch" style="background:#F6F3EC;"></span>
+              <span class="swatch" style="background:#DCE5DC;"></span>
+            </div>
+          </div>
+          <p style="font-size:14px;color:var(--muted);margin:8px 0 12px;">Timeless neighborhood estate layout: sticky warm-birch header, deep-pine hero with community snapshot card, overlapping Quick-Action cards, and Playfair Display + Inter typography.</p>
+          <div class="tags"><span class="tag">Playfair Display + Inter</span><span class="tag">Estate Cards</span><span class="tag">Duotone Logo</span></div>
+        </div>
+        <a href="./concepts/concept-1-heritage.html" class="btn">Open Concept 1 Preview &rarr;</a>
+      </article>
+
+      <article class="concept-card">
+        <div>
+          <div class="concept-head">
+            <div>
+              <div class="concept-num">Concept 2</div>
+              <h3>Warm Organic Editorial</h3>
+            </div>
+            <div class="swatches" title="Forest Moss, Cedar Bark, Espresso Ink, Warm Linen, Lichen Olive">
+              <span class="swatch" style="background:#2E4A36;"></span>
+              <span class="swatch" style="background:#7C4D2B;"></span>
+              <span class="swatch" style="background:#231F1D;"></span>
+              <span class="swatch" style="background:#FAF6F0;"></span>
+              <span class="swatch" style="background:#8E9E7F;"></span>
+            </div>
+          </div>
+          <p style="font-size:14px;color:var(--muted);margin:8px 0 12px;">Airy, welcoming storytelling: floating pill navigation, oversized botanical watermark, custom layered woodland illustration card, organic rounded panels, and Newsreader + Plus Jakarta Sans.</p>
+          <div class="tags"><span class="tag">Newsreader + Jakarta</span><span class="tag">Botanical Watermark</span><span class="tag">Pill Nav</span></div>
+        </div>
+        <a href="./concepts/concept-2-organic.html" class="btn">Open Concept 2 Preview &rarr;</a>
+      </article>
+
+      <article class="concept-card">
+        <div>
+          <div class="concept-head">
+            <div>
+              <div class="concept-num">Concept 3</div>
+              <h3>Crisp Civic Evergreen</h3>
+            </div>
+            <div class="swatches" title="Deep Evergreen, Pitch Black, Crisp White, Cool Mist, Umber Accent">
+              <span class="swatch" style="background:#0E3A2F;"></span>
+              <span class="swatch" style="background:#121614;"></span>
+              <span class="swatch" style="background:#FFFFFF;"></span>
+              <span class="swatch" style="background:#F3F5F4;"></span>
+              <span class="swatch" style="background:#7A4E2D;"></span>
+            </div>
+          </div>
+          <p style="font-size:14px;color:var(--muted);margin:8px 0 12px;">Utility-first HOA portal engineered for 5-second tasks: pitch-black top utility bar, compact evergreen hero with 4 task tiles above the fold, and a searchable Documents table + Meeting dashboard.</p>
+          <div class="tags"><span class="tag">Bitter + Inter</span><span class="tag">Task-First Tiles</span><span class="tag">Max Contrast</span></div>
+        </div>
+        <a href="./concepts/concept-3-civic.html" class="btn">Open Concept 3 Preview &rarr;</a>
+      </article>
+
+      <article class="concept-card">
+        <div>
+          <div class="concept-head">
+            <div>
+              <div class="concept-num">Concept 4</div>
+              <h3>Timber &amp; Ink Woodcut</h3>
+            </div>
+            <div class="swatches" title="Rich Ink Black, Pine Needle, Roasted Umber, Aged Cotton, Resin Brass">
+              <span class="swatch" style="background:#141614;"></span>
+              <span class="swatch" style="background:#1D4232;"></span>
+              <span class="swatch" style="background:#5C3A21;"></span>
+              <span class="swatch" style="background:#F3EFE6;"></span>
+              <span class="swatch" style="background:#A67C37;"></span>
+            </div>
+          </div>
+          <p style="font-size:14px;color:var(--muted);margin:8px 0 12px;">Artisanal neighborhood almanac honoring the original woodcut logo: centered double-ruled masthead, monochrome ink pine crest, sharp 1px editorial grid boxes, and Libre Baskerville + DM Sans.</p>
+          <div class="tags"><span class="tag">Libre Baskerville</span><span class="tag">Woodcut Crest</span><span class="tag">Editorial Ledger</span></div>
+        </div>
+        <a href="./concepts/concept-4-woodcut.html" class="btn">Open Concept 4 Preview &rarr;</a>
+      </article>
+    </div>
+
+    <h2 class="section-title">2. Interactive Forms &amp; Architecture Guide</h2>
+    <p class="section-sub">Test the proposed ACC workflows, the $100 Virginia Resale Certificate form, printable sheets, and our technical comparison.</p>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div>
+          <h3>ACC Form Mockups</h3>
+          <p>Compare Approach 1 (Hybrid email link or slip upload), Approach 4 (Fillable PDF + upload), and Completed Paper Request upload.</p>
+        </div>
+        <a href="./forms/acc-comparison.html" class="btn bark">Open ACC Mockups &rarr;</a>
+      </div>
+      <div class="tool-card pine">
+        <div>
+          <h3>Resale Form ($100)</h3>
+          <p>Virginia Resale Disclosure Act intake with PO Box 753 check slip &amp; 14-day Board tracker preview.</p>
+        </div>
+        <a href="./forms/resale-certificate.html" class="btn">Open Resale Form &rarr;</a>
+      </div>
+      <div class="tool-card">
+        <div>
+          <h3>Printable ACC / Slip</h3>
+          <p>Print-optimized 1-page ACC request form (Approach 4) and standalone Neighbor Acknowledgement Slip (Approach 1).</p>
+        </div>
+        <a href="./forms/neighbor-slip-printable.html?mode=full" class="btn outline">Open Printable &rarr;</a>
+      </div>
+      <div class="tool-card pine">
+        <div>
+          <h3>Option A vs C Guide</h3>
+          <p>Explains how form editing works in Option A vs. Option C, unified Drive/Sheet storage, and Add-On 5 Drive Auto-Sync.</p>
+        </div>
+        <a href="./docs/architecture-guide.html" class="btn">Read Architecture &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data/site-data.js"></script>
+  <script>
+    window.renderPrototypeBar("hub", "./");
+    document.getElementById("hub-logo").innerHTML = window.renderRwhoaLogo({ size: 68 });
+  </script>
+</body>
+</html>

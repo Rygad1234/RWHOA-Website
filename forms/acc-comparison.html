@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACC Architectural Change Request Mockups (Approaches 1 vs 4 + Paper Upload) — RWHOA</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pine: #1B3B2B;
+      --pine-deep: #12281D;
+      --bark: #6B4423;
+      --birch: #F6F3EC;
+      --sage: #E6EDE6;
+      --border: #D7CFC0;
+      --ink: #1A1D1B;
+      --muted: #525B55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--birch);
+      color: var(--ink);
+      line-height: 1.58;
+    }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; margin-top: 0; line-height: 1.22; }
+    a { color: var(--pine); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 26px 20px 60px; }
+
+    .page-head {
+      background: linear-gradient(135deg, var(--pine-deep), var(--pine));
+      color: #F6F3EC;
+      padding: 26px 28px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .page-head-brand { display: flex; align-items: center; gap: 16px; }
+    .page-head h1 { color: #fff; font-size: clamp(24px, 3vw, 32px); margin-bottom: 4px; }
+    .page-head p { margin: 0; color: #DCE5DC; font-size: 14.5px; max-width: 62ch; }
+
+    /* Board Comparison Summary */
+    .compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+    .cmp-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--pine);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 13.5px;
+    }
+    .cmp-card.bark { border-top-color: var(--bark); }
+    .cmp-card h3 { font-size: 17px; color: var(--pine); margin-bottom: 6px; }
+    .cmp-card ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 4px; }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      flex: 1 1 220px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all .15s;
+    }
+    .tab-btn strong { display: block; font-size: 14.5px; color: var(--pine); }
+    .tab-btn span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tab-btn.active { border-color: var(--pine); background: var(--sage); }
+
+    .form-panel {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 8px 24px rgba(26, 29, 27, 0.05);
+    }
+    .form-panel.active { display: block; }
+
+    .banner-note {
+      background: var(--sage);
+      border-left: 4px solid var(--pine);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 20px;
+    }
+    .banner-note.bark { background: #F5ECE3; border-left-color: var(--bark); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #C9C1B2;
+      border-radius: 8px;
+      font: 400 14px 'Inter', sans-serif;
+      background: #FCFBF8;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid var(--pine);
+      border-color: var(--pine);
+      background: #fff;
+    }
+
+    /* Dropzones */
+    .dropzone {
+      border: 2px dashed #9AB0A1;
+      background: #F7FAF7;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      transition: background .15s, border-color .15s;
+    }
+    .dropzone.dragover { background: #E4EFE6; border-color: var(--pine); }
+    .drop-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+    .file-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; text-align: left; }
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .file-remove {
+      background: transparent;
+      border: 1px solid #D3B7A3;
+      color: var(--bark);
+      border-radius: 5px;
+      padding: 3px 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Neighbor Cards */
+    .neighbor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 14px 0 18px; }
+    .neighbor-card {
+      border: 1px solid var(--border);
+      background: #FAF8F3;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .neighbor-card h4 { font-size: 17px; color: var(--pine); margin-bottom: 10px; }
+    .radio-group { display: grid; gap: 8px; margin: 10px 0 14px; }
+    .radio-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .radio-opt input { margin-top: 3px; }
+
+    .attestation {
+      background: #FAF8F3;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font: 600 14px 'Inter', sans-serif;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-pine { background: var(--pine); color: #fff; }
+    .btn-pine:hover { background: var(--pine-deep); }
+    .btn-bark { background: var(--bark); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--pine); }
+    .btn-outline:hover { background: var(--sage); }
+
+    /* Unified Backend Simulation Panel */
+    .backend-panel {
+      display: none;
+      margin-top: 26px;
+      background: #141B17;
+      color: #EDF2EE;
+      border-radius: 12px;
+      padding: 26px;
+      border: 2px solid #3C634E;
+    }
+    .backend-panel.visible { display: block; }
+    .backend-panel h2 { color: #fff; font-size: 24px; margin-bottom: 6px; }
+    .backend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+    .backend-card {
+      background: #1D2822;
+      border: 1px solid #32473B;
+      border-radius: 9px;
+      padding: 16px;
+      font-size: 13px;
+    }
+    .backend-card h4 { color: #B4DBC2; font-family: 'Inter', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+    pre.tree {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #DCE9E0;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    /* Neighbor Preview Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 20, 0.72);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 600px;
+      width: 100%;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 860px) {
+      .compare-grid, .grid-2, .grid-3, .neighbor-grid, .backend-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="prototype-bar-mount"></div>
+
+  <div class="container">
+    <header class="page-head">
+      <div class="page-head-brand">
+        <span id="page-logo"></span>
+        <div>
+          <h1>Architectural Change Request (ACC) Mockups</h1>
+          <p>Comparing <strong>Approach 1 (Hybrid Email Link or Slip)</strong>, <strong>Approach 4 (Fillable PDF + Upload)</strong>, and <strong>Completed Paper Upload</strong>—all feeding one unified Board data store.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="neighbor-slip-printable.html?mode=full" class="btn btn-outline">Printable Paper Form</a>
+        <a href="../docs/architecture-guide.html" class="btn btn-bark">How Forms Work (A vs C)</a>
+      </div>
+    </header>
+
+    <section class="compare-grid" aria-label="Board Comparison Summary">
+      <article class="cmp-card">
+        <h3>Approach 1: Hybrid Online</h3>
+        <span style="font-size:12px;font-weight:700;color:var(--pine);">Best for Neighbor Convenience</span>
+        <ul>
+          <li>Homeowner picks per neighbor: send a 1-click email link <strong>OR</strong> upload a signed 1-page slip.</li>
+          <li>Best implemented on <strong>Option A ($0 Apps Script)</strong>; multi-signer logic typically costs extra on Option C.</li>
+        </ul>
+      </article>
+      <article class="cmp-card bark">
+        <h3>Approach 4: Fillable PDF + Upload</h3>
+        <span style="font-size:12px;font-weight:700;color:var(--bark);">Simplest to Build &amp; Maintain</span>
+        <ul>
+          <li>Homeowner fills &amp; prints 1-page form, gets 2 wet signatures, then uploads PDF/photo + project plans.</li>
+          <li>Works at <strong>$0/mo</strong> on both <strong>Option A</strong> and <strong>Option C</strong> (Tally/Fillout free tier).</li>
+        </ul>
+      </article>
+      <article class="cmp-card">
+        <h3>Completed Paper Upload</h3>
+        <span style="font-size:12px;font-weight:700;color:var(--pine);">Included in Both Approaches</span>
+        <ul>
+          <li>Supports homeowners who complete paper requests or Board officers digitizing mailed/hand-delivered packets.</li>
+          <li>Writes into the <strong>exact same Drive folder &amp; Sheet</strong>.</li>
+        </ul>
+      </article>
+    </section>
+
+    <div class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="tab-1" role="tab" aria-selected="true">
+        <strong>1. Approach 1: Hybrid Online Form</strong>
+        <span>Email verification link OR upload signed slip + multi-file upload</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-4" role="tab" aria-selected="false">
+        <strong>2. Approach 4: Fillable PDF + Upload Portal</strong>
+        <span>Download/print 1-page form, then upload signed PDF + photos/plans</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-paper" role="tab" aria-selected="false">
+        <strong>3. Upload Completed Paper Request</strong>
+        <span>Scan/photo of paper form &rarr; same Drive &amp; Sheet backend</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: APPROACH 1 HYBRID -->
+    <form class="form-panel active" id="tab-1">
+      <div class="banner-note">
+        <strong>Interactive Demo (Approach 1 — Hybrid):</strong> Matches all fields from page 12 of the Feb 2024 RWHOA Architectural Guidelines. No Google login required. Test dragging files or click <em>"Load Sample Attachments"</em> and <em>"Preview Neighbor Email &amp; Sign-Off"</em>.
+      </div>
+
+      <h3 style="color:var(--pine);margin-bottom:12px;">1. Homeowner &amp; Property Details</h3>
+      <div class="grid-3">
+        <div class="field"><label for="a1-name">Homeowner Name(s) *</label><input id="a1-name" required value="Jordan &amp; Taylor Morgan"></div>
+        <div class="field"><label for="a1-lot">Lot Number *</label><input id="a1-lot" required value="18"></div>
+        <div class="field"><label for="a1-street">Street Address (Sterling, VA 20167) *</label><input id="a1-street" required value="404 Rolling Woods Way"></div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label for="a1-prop">Property Address (if different from above)</label><input id="a1-prop" placeholder="Leave blank if same"></div>
+        <div class="field"><label for="a1-phone">Home / Mobile Phone *</label><input id="a1-phone" type="tel" required value="(703) 555-0148"></div>
+        <div class="field"><label for="a1-work">Work Phone</label><input id="a1-work" type="tel" placeholder="Optional"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="a1-email">Email Address *</label><input id="a1-email" type="email" required value="morgan.family@example.com"></div>
+        <div class="field">
+          <label for="a1-cat">Project Category *</label>
+          <select id="a1-cat">
+            <option>Fence / Gate</option>
+            <option>Deck / Patio / Porch</option>
+            <option>Exterior Siding / Paint / Trim</option>
+            <option>Roof Replacement</option>
+            <option>Shed / Outbuilding</option>
+            <option>Tree Removal / Landscaping</option>
+            <option>Other Exterior Alteration</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="a1-start">Work to Begin On (Est.) *</label><input id="a1-start" type="date" required value="2027-04-15"></div>
+        <div class="field"><label for="a1-end">Work Completion Date (Est.) *</label><input id="a1-end" type="date" required value="2027-04-28"></div>
+      </div>
+      <div class="field">
+        <label for="a1-desc">Request Description (dimensions, colors, materials, contractor details) *</label>
+        <textarea id="a1-desc" rows="3" required>Replace aging rear wood fence with 6-ft cedar board-on-board privacy fence along rear and side lot lines per plat map. Natural cedar stain; posts set in concrete.</textarea>
+      </div>
+
+      <h3 style="color:var(--pine);margin:20px 0 10px;">2. Upload Photos, Site Plat &amp; Supporting Plans</h3>
+      <div class="dropzone" id="dz-a1">
+        <strong>Drag &amp; drop project files here</strong> (JPG, PNG, PDF, DOC — photos of site, lot plat, drawings, paint/material swatches)
+        <div class="drop-actions">
+          <label class="btn btn-outline" style="cursor:pointer;">Choose Files<input type="file" id="input-a1" multiple hidden></label>
+          <button type="button" class="btn btn-outline" id="sample-a1">Load Sample Attachments</button>
+        </div>
+        <ul class="file-list" id="list-a1"></ul>
+      </div>
+
+      <h3 style="color:var(--pine);margin:22px 0 6px;">3. Two Neighbor Acknowledgements (Adjacent or Across-Street Adult Association Neighbors)</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px;">Choose how each neighbor will acknowledge they have been informed of this request (if a neighbor has concerns, they contact the Board directly).</p>
+      <div class="neighbor-grid">
+        <div class="neighbor-card">
+          <h4>Neighbor 1</h4>
+          <div class="field"><label>Neighbor Name *</label><input id="n1-name" required value="Alex Rivera"></div>
+          <div class="field"><label>Neighbor Street Address *</label><input id="n1-addr" required value="402 Rolling Woods Way"></div>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="n1-mode" value="email" checked><span><strong>Send Digital Verification Link</strong><br><small style="color:var(--muted);">Neighbor receives an email with your description &amp; plans and clicks "I Acknowledge".</small></span></label>
+            <label class="radio-opt"><input type="radio" name="n1-mode" value="slip"><span><strong>Upload Signed 1-Page Slip</strong><br><small style="color:var(--muted);">Upload a photo/scan of the signed paper slip.</small></span></label>
+          </div>
+          <div id="n1-email-wrap">
+            <div class="field"><label>Neighbor 1 Email *</label><input id="n1-email" type="email" value="arivera@example.com"></div>
+            <button type="button" class="btn btn-outline" data-preview-neighbor="1" style="width:100%;">Preview Neighbor Email &amp; Sign-Off Screen</button>
+          </div>
+          <div id="n1-slip-wrap" style="display:none;">
+            <a href="neighbor-slip-printable.html?mode=slip" target="_blank" style="font-size:13px;font-weight:600;display:inline-block;margin-bottom:8px;">Print 1-Page Neighbor Slip &rarr;</a>
+            <input type="file" id="n1-file" accept="image/*,.pdf">
+          </div>
+        </div>
+
+        <div class="neighbor-card">
+          <h4>Neighbor 2</h4>
+          <div class="field"><label>Neighbor Name *</label><input id="n2-name" required value="Pat &amp; Casey Nguyen"></div>
+          <div class="field"><label>Neighbor Street Address *</label><input id="n2-addr" required value="406 Rolling Woods Way"></div>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="n2-mode" value="email"><span><strong>Send Digital Verification Link</strong><br><small style="color:var(--muted);">Neighbor receives a unique acknowledgement link by email.</small></span></label>
+            <label class="radio-opt"><input type="radio" name="n2-mode" value="slip" checked><span><strong>Upload Signed 1-Page Slip</strong><br><small style="color:var(--muted);">Great when a neighbor prefers paper—upload a phone photo or PDF.</small></span></label>
+          </div>
+          <div id="n2-email-wrap" style="display:none;">
+            <div class="field"><label>Neighbor 2 Email *</label><input id="n2-email" type="email" placeholder="neighbor2@example.com"></div>
+            <button type="button" class="btn btn-outline" data-preview-neighbor="2" style="width:100%;">Preview Neighbor Email &amp; Sign-Off Screen</button>
+          </div>
+          <div id="n2-slip-wrap">
+            <a href="neighbor-slip-printable.html?mode=slip" target="_blank" style="font-size:13px;font-weight:600;display:inline-block;margin-bottom:8px;">Open Printable 1-Page Neighbor Slip &rarr;</a>
+            <input type="file" id="n2-file" accept="image/*,.pdf">
+            <div style="font-size:12px;color:var(--pine);margin-top:4px;" id="n2-sample-status">Sample attached: <code>neighbor2-signed-slip.jpg</code></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color:var(--pine);margin-bottom:8px;">4. Homeowner Statement &amp; Signature</h3>
+      <div class="attestation">
+        <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
+          <input type="checkbox" required checked style="margin-top:4px;">
+          <span>I submit this application knowing that I must not begin work until either I have received written approval, or 60 calendar days have passed since a complete submission was received. I state that I am in good financial standing with the association, have no outstanding Covenants violations, remain responsible for all costs and permits (including calling Miss Utility 811 at least 72 hours prior to digging), and have read and agree to abide by the Covenants, Conditions, and Restrictions and current Architectural Guidelines.</span>
+        </label>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="a1-sig">Homeowner Electronic Signature (Type Full Name) *</label><input id="a1-sig" required value="Jordan Morgan"></div>
+        <div class="field"><label for="a1-date">Date *</label><input id="a1-date" type="date" required value="2026-11-23"></div>
+      </div>
+      <button type="submit" class="btn btn-pine">Submit Approach 1 Request &amp; Preview Backend Store</button>
+    </form>
+
+    <!-- TAB 2: APPROACH 4 FILLABLE PDF + UPLOAD -->
+    <form class="form-panel" id="tab-4">
+      <div class="banner-note bark">
+        <strong>Interactive Demo (Approach 4 — Fillable PDF + Upload Portal):</strong> Easiest to run at $0/mo on either Option A or Option C. Homeowners complete &amp; sign the 1-page printable form with two neighbors, then upload it here alongside photos and plans.
+      </div>
+
+      <div style="background:#FAF8F3;border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+        <div>
+          <strong style="color:var(--pine);font-size:15px;">Step 1: Complete &amp; Sign the 1-Page Architectural Request Form</strong>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted);">Fill in browser and print for two neighbor signatures, or download as a clean 1-page PDF.</p>
+        </div>
+        <a href="neighbor-slip-printable.html?mode=full" target="_blank" class="btn btn-bark">Open Fillable / Printable Form &rarr;</a>
+      </div>
+
+      <h3 style="color:var(--pine);margin-bottom:12px;">Step 2: Upload Signed Form &amp; Project Attachments</h3>
+      <div class="grid-3">
+        <div class="field"><label>Homeowner Name(s) *</label><input id="a4-name" required value="Samira Patel"></div>
+        <div class="field"><label>Lot Number *</label><input id="a4-lot" required value="29"></div>
+        <div class="field"><label>Street Address *</label><input id="a4-street" required value="418 Rolling Woods Way"></div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>Email Address *</label><input id="a4-email" type="email" required value="spatel@example.com"></div>
+        <div class="field"><label>Phone Number *</label><input id="a4-phone" type="tel" required value="(571) 555-0192"></div>
+        <div class="field">
+          <label>Project Category *</label>
+          <select id="a4-cat">
+            <option>Deck / Patio / Porch</option>
+            <option>Fence / Gate</option>
+            <option>Roof Replacement</option>
+            <option>Exterior Siding / Paint / Trim</option>
+            <option>Shed / Outbuilding</option>
+            <option>Tree Removal / Landscaping</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Upload Signed ACC Form (with 2 Neighbor Signatures) *</label>
+          <div class="dropzone" id="dz-a4-form">
+            <strong>Signed Form PDF or Photo</strong>
+            <div class="drop-actions">
+              <label class="btn btn-outline" style="cursor:pointer;">Choose File<input type="file" id="input-a4-form" hidden></label>
+              <button type="button" class="btn btn-outline" id="sample-a4-form">Load Sample Signed PDF</button>
+            </div>
+            <ul class="file-list" id="list-a4-form"></ul>
+          </div>
+        </div>
+        <div class="field">
+          <label>Upload Photos, Site Plat &amp; Plans</label>
+          <div class="dropzone" id="dz-a4-docs">
+            <strong>Photos, Drawings &amp; Material Specs</strong>
+            <div class="drop-actions">
+              <label class="btn btn-outline" style="cursor:pointer;">Choose Files<input type="file" id="input-a4-docs" multiple hidden></label>
+              <button type="button" class="btn btn-outline" id="sample-a4-docs">Load Sample Plans</button>
+            </div>
+            <ul class="file-list" id="list-a4-docs"></ul>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-bark">Submit Approach 4 Upload &amp; Preview Backend Store</button>
+    </form>
+
+    <!-- TAB 3: COMPLETED PAPER REQUEST UPLOAD -->
+    <form class="form-panel" id="tab-paper">
+      <div class="banner-note">
+        <strong>Unified Paper Intake (Supports Paper-First Homeowners &amp; Board Digitization):</strong> Whether a resident prints/scans a paper packet from home or a Board officer scans a mailed/hand-delivered paper form, uploading it here saves directly into the <strong>exact same Google Drive &amp; Google Sheet tracker</strong>.
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label>Submitted By *</label>
+          <select id="ap-source">
+            <option>Homeowner (Uploading Scanned/Photographed Paper Form)</option>
+            <option>Board Officer (Digitizing Mailed / Hand-Delivered Paper Request)</option>
+          </select>
+        </div>
+        <div class="field"><label>Date Mailed or Hand-Delivered (60-Day Clock Start) *</label><input id="ap-date" type="date" required value="2026-11-20"></div>
+        <div class="field"><label>Lot Number *</label><input id="ap-lot" required value="07"></div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>Homeowner Name(s) *</label><input id="ap-name" required value="Evelyn Brooks"></div>
+        <div class="field"><label>Street Address *</label><input id="ap-street" required value="391 Rolling Woods Way"></div>
+        <div class="field"><label>Contact Email or Phone *</label><input id="ap-contact" required value="ebrooks@example.com"></div>
+      </div>
+      <div class="field">
+        <label>Short Summary / Notes (Optional)</label>
+        <input id="ap-notes" value="Paper form signed by both adjacent neighbors; exterior trim repaint (colonial cream).">
+      </div>
+      <div class="field">
+        <label>Upload Scanned Paper Request &amp; Any Paper Attachments *</label>
+        <div class="dropzone" id="dz-paper">
+          <strong>Drop scan or phone photos of completed paper form</strong>
+          <div class="drop-actions">
+            <label class="btn btn-outline" style="cursor:pointer;">Choose Files<input type="file" id="input-paper" multiple hidden></label>
+            <button type="button" class="btn btn-outline" id="sample-paper">Load Sample Scan</button>
+          </div>
+          <ul class="file-list" id="list-paper"></ul>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-pine">Save Paper Request to Unified Backend</button>
+    </form>
+
+    <!-- UNIFIED BACKEND SIMULATION PANEL -->
+    <section class="backend-panel" id="backend-panel" aria-live="polite">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8ED1A8;">Simulated Unified Backend Write</span>
+          <h2 id="be-title">Submission Saved to RWHOA Data Store</h2>
+        </div>
+        <span id="be-id" style="background:#264E38;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;">ACC-2026-014</span>
+      </div>
+      <div class="backend-grid">
+        <div class="backend-card">
+          <h4>1. Google Drive Folder Created</h4>
+          <pre class="tree" id="be-drive"></pre>
+        </div>
+        <div class="backend-card">
+          <h4>2. Board Google Sheet Tracker Row</h4>
+          <pre class="tree" id="be-sheet"></pre>
+        </div>
+        <div class="backend-card">
+          <h4>3. Email Alerts Dispatched</h4>
+          <pre class="tree" id="be-email"></pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Neighbor Email & Sign-Off Preview Modal -->
+  <div class="modal-backdrop" id="neighbor-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:14px;">
+        <h3 id="modal-title" style="margin:0;color:var(--pine);">Neighbor Email &amp; 1-Click Sign-Off Preview</h3>
+        <button type="button" id="close-modal" class="file-remove" style="padding:5px 10px;">Close</button>
+      </div>
+      <div style="background:#F7FAF7;border:1px solid var(--border);border-radius:8px;padding:14px;font-size:13.5px;margin-bottom:14px;">
+        <div><strong>From:</strong> Rolling Woods HOA Portal &lt;board@rollingwoodshoa.org&gt;</div>
+        <div><strong>To:</strong> <span id="m-to">neighbor@example.com</span></div>
+        <div><strong>Subject:</strong> Neighbor Architectural Acknowledgement Request — Lot <span id="m-lot">18</span> (<span id="m-addr">404 Rolling Woods Way</span>)</div>
+      </div>
+      <p style="font-size:14px;">Hello <strong id="m-nname">Neighbor</strong>,</p>
+      <p style="font-size:14px;color:var(--muted);">Your neighbor <strong id="m-owner">Jordan &amp; Taylor Morgan</strong> has submitted an Architectural Change Request to the RWHOA Board and listed you as an adjacent or across-the-street neighbor:</p>
+      <div style="background:var(--birch);border-left:3px solid var(--bark);padding:10px 14px;font-size:13.5px;margin-bottom:14px;" id="m-desc"></div>
+      <p style="font-size:12.5px;color:var(--muted);">Note: Acknowledging means you have been informed of this project; it does not waive your right to share any concerns with the Board at <strong>board@rollingwoodshoa.org</strong>.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+        <button type="button" class="btn btn-pine" id="m-ack-btn">I Acknowledge Being Informed</button>
+        <span id="m-ack-result" style="font-size:13px;color:var(--pine);font-weight:600;align-self:center;"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../data/site-data.js"></script>
+  <script>
+    (function () {
+      window.renderPrototypeBar("acc", "../");
+      document.getElementById("page-logo").innerHTML = window.renderRwhoaLogo({
+        size: 52, frame: "#F6F3EC", pine: "#BCE0D0", bark: "#D49A6A", highlight: "#1B3B2B"
+      });
+
+      // Tab Switching
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".tab-btn").forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          document.querySelectorAll(".form-panel").forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
+        });
+      });
+
+      // Neighbor Mode Toggles (Approach 1)
+      ["1", "2"].forEach(function (n) {
+        document.querySelectorAll('input[name="n' + n + '-mode"]').forEach(function (radio) {
+          radio.addEventListener("change", function () {
+            var isEmail = radio.value === "email";
+            document.getElementById("n" + n + "-email-wrap").style.display = isEmail ? "block" : "none";
+            document.getElementById("n" + n + "-slip-wrap").style.display = isEmail ? "none" : "block";
+          });
+        });
+      });
+
+      // Reusable Dropzone Manager
+      function setupDropzone(dzId, inputId, listId, sampleBtnId, initialFiles, sampleFiles) {
+        var files = initialFiles.slice();
+        var dz = document.getElementById(dzId);
+        var input = document.getElementById(inputId);
+        var list = document.getElementById(listId);
+
+        function render() {
+          list.innerHTML = files.map(function (f, idx) {
+            return '<li class="file-item"><span><strong>' + f.name + '</strong> <small style="color:var(--muted);">(' + f.size + ')</small></span><button type="button" class="file-remove" data-i="' + idx + '">Remove</button></li>';
+          }).join("");
+          list.querySelectorAll("button").forEach(function (b) {
+            b.addEventListener("click", function () {
+              files.splice(Number(b.getAttribute("data-i")), 1);
+              render();
+            });
+          });
+        }
+        function addFileList(fl) {
+          Array.prototype.forEach.call(fl, function (f) {
+            files.push({ name: f.name, size: Math.max(1, Math.round(f.size / 1024)) + " KB" });
+          });
+          render();
+        }
+        input.addEventListener("change", function () { addFileList(input.files); input.value = ""; });
+        dz.addEventListener("dragover", function (e) { e.preventDefault(); dz.classList.add("dragover"); });
+        dz.addEventListener("dragleave", function () { dz.classList.remove("dragover"); });
+        dz.addEventListener("drop", function (e) { e.preventDefault(); dz.classList.remove("dragover"); addFileList(e.dataTransfer.files); });
+        if (sampleBtnId) {
+          document.getElementById(sampleBtnId).addEventListener("click", function () {
+            sampleFiles.forEach(function (sf) {
+              if (!files.some(function (x) { return x.name === sf.name; })) files.push(sf);
+            });
+            render();
+          });
+        }
+        render();
+        return function () { return files; };
+      }
+
+      var getA1Files = setupDropzone("dz-a1", "input-a1", "list-a1", "sample-a1",
+        [{ name: "lot18-plat-fence-outline.pdf", size: "420 KB" }, { name: "rear-yard-photo.jpg", size: "1.2 MB" }],
+        [{ name: "cedar-fence-spec.pdf", size: "310 KB" }, { name: "side-yard-photo.jpg", size: "980 KB" }]
+      );
+      var getA4Form = setupDropzone("dz-a4-form", "input-a4-form", "list-a4-form", "sample-a4-form",
+        [{ name: "Lot29-Signed-ACC-Form.pdf", size: "540 KB" }],
+        [{ name: "Lot29-Signed-ACC-Form.pdf", size: "540 KB" }]
+      );
+      var getA4Docs = setupDropzone("dz-a4-docs", "input-a4-docs", "list-a4-docs", "sample-a4-docs",
+        [{ name: "deck-elevation-drawing.pdf", size: "780 KB" }, { name: "backyard-view.jpg", size: "1.4 MB" }],
+        [{ name: "composite-deck-swatch.png", size: "620 KB" }]
+      );
+      var getPaperFiles = setupDropzone("dz-paper", "input-paper", "list-paper", "sample-paper",
+        [{ name: "Lot07-Paper-Request-Scan.pdf", size: "890 KB" }],
+        [{ name: "Paint-Chip-Photo.jpg", size: "510 KB" }]
+      );
+
+      // Neighbor Modal Preview
+      var modal = document.getElementById("neighbor-modal");
+      document.querySelectorAll("[data-preview-neighbor]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var n = btn.getAttribute("data-preview-neighbor");
+          document.getElementById("m-nname").textContent = document.getElementById("n" + n + "-name").value || "Neighbor";
+          document.getElementById("m-to").textContent = document.getElementById("n" + n + "-email").value || "neighbor@example.com";
+          document.getElementById("m-lot").textContent = document.getElementById("a1-lot").value || "18";
+          document.getElementById("m-addr").textContent = document.getElementById("a1-street").value;
+          document.getElementById("m-owner").textContent = document.getElementById("a1-name").value;
+          document.getElementById("m-desc").textContent = document.getElementById("a1-desc").value;
+          document.getElementById("m-ack-result").textContent = "";
+          modal.classList.add("open");
+        });
+      });
+      document.getElementById("close-modal").addEventListener("click", function () { modal.classList.remove("open"); });
+      document.getElementById("m-ack-btn").addEventListener("click", function () {
+        document.getElementById("m-ack-result").textContent = "Recorded! Timestamp logged in Board Sheet.";
+      });
+
+      // Helper to add 60 days
+      function addDaysISO(dateStr, days) {
+        var d = dateStr ? new Date(dateStr + "T12:00:00") : new Date();
+        d.setDate(d.getDate() + days);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function showBackend(payload) {
+        var panel = document.getElementById("backend-panel");
+        var id = "ACC-2026-" + String(Math.floor(10 + Math.random() * 89)).padStart(3, "0");
+        var folder = id + "_Lot" + payload.lot + "_" + payload.lastName;
+        var deadline = addDaysISO(payload.clockStart, 60);
+
+        document.getElementById("be-id").textContent = id;
+        document.getElementById("be-title").textContent = "Saved via " + payload.channel;
+        document.getElementById("be-drive").textContent =
+          "RWHOA-Submissions/\n" +
+          "  └── ACC/\n" +
+          "      └── 2026/\n" +
+          "          └── " + folder + "/\n" +
+          "              ├── 00-Request-Summary.pdf\n" +
+          payload.files.map(function (f) { return "              ├── " + f.name; }).join("\n");
+
+        document.getElementById("be-sheet").textContent =
+          "Sheet: RWHOA_ACC_Tracker\n" +
+          "--------------------------\n" +
+          "Request_ID:      " + id + "\n" +
+          "Channel:         " + payload.channel + "\n" +
+          "Lot / Address:   Lot " + payload.lot + " (" + payload.street + ")\n" +
+          "Homeowner:       " + payload.owner + "\n" +
+          "Clock_Start:     " + payload.clockStart + "\n" +
+          "60_Day_Deadline: " + deadline + "\n" +
+          "Neighbors:       " + payload.neighborStatus + "\n" +
+          "Status:          " + payload.status;
+
+        document.getElementById("be-email").textContent =
+          "TO: board@rollingwoodshoa.org\n" +
+          "SUBJ: [ACC " + id + "] Lot " + payload.lot + " — " + payload.category + "\n" +
+          "CC/Receipt: " + payload.contact + "\n" +
+          (payload.extraEmail ? "Neighbor Verification Email: " + payload.extraEmail : "Neighbor Docs: Included in Drive folder");
+
+        panel.classList.add("visible");
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      document.getElementById("tab-1").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var n1Mode = document.querySelector('input[name="n1-mode"]:checked').value;
+        var n2Mode = document.querySelector('input[name="n2-mode"]:checked').value;
+        var files = getA1Files().slice();
+        if (n2Mode === "slip") files.push({ name: "neighbor2-signed-slip.jpg", size: "480 KB" });
+        if (n1Mode === "slip") files.push({ name: "neighbor1-signed-slip.jpg", size: "470 KB" });
+        var pending = (n1Mode === "email" || n2Mode === "email");
+        showBackend({
+          channel: "Approach 1 (Hybrid Online)",
+          lot: document.getElementById("a1-lot").value,
+          street: document.getElementById("a1-street").value,
+          owner: document.getElementById("a1-name").value,
+          lastName: (document.getElementById("a1-name").value.trim().split(/\s+/).pop() || "Resident").replace(/[^a-zA-Z0-9]/g, ""),
+          category: document.getElementById("a1-cat").value,
+          contact: document.getElementById("a1-email").value,
+          clockStart: document.getElementById("a1-date").value,
+          files: files,
+          neighborStatus: "N1: " + n1Mode + " | N2: " + n2Mode,
+          status: pending ? "Pending Neighbor Email Click" : "Complete — Ready for ACC Review",
+          extraEmail: n1Mode === "email" ? document.getElementById("n1-email").value : ""
+        });
+      });
+
+      document.getElementById("tab-4").addEventListener("submit", function (e) {
+        e.preventDefault();
+        showBackend({
+          channel: "Approach 4 (Fillable PDF + Upload)",
+          lot: document.getElementById("a4-lot").value,
+          street: document.getElementById("a4-street").value,
+          owner: document.getElementById("a4-name").value,
+          lastName: (document.getElementById("a4-name").value.trim().split(/\s+/).pop() || "Resident").replace(/[^a-zA-Z0-9]/g, ""),
+          category: document.getElementById("a4-cat").value,
+          contact: document.getElementById("a4-email").value,
+          clockStart: new Date().toISOString().slice(0, 10),
+          files: getA4Form().concat(getA4Docs()),
+          neighborStatus: "2 Wet Signatures on Uploaded PDF",
+          status: "Complete — Ready for ACC Review"
+        });
+      });
+
+      document.getElementById("tab-paper").addEventListener("submit", function (e) {
+        e.preventDefault();
+        showBackend({
+          channel: "Completed Paper Upload",
+          lot: document.getElementById("ap-lot").value,
+          street: document.getElementById("ap-street").value,
+          owner: document.getElementById("ap-name").value,
+          lastName: (document.getElementById("ap-name").value.trim().split(/\s+/).pop() || "Resident").replace(/[^a-zA-Z0-9]/g, ""),
+          category: "Paper Request Scan",
+          contact: document.getElementById("ap-contact").value,
+          clockStart: document.getElementById("ap-date").value,
+          files: getPaperFiles(),
+          neighborStatus: "Signed on Paper Scan",
+          status: "Digitized — Ready for ACC Review"
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

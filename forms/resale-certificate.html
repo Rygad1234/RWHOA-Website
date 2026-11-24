@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virginia HOA Resale Certificate Request ($100) — Rolling Woods HOA</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pine: #1B3B2B;
+      --pine-deep: #12281D;
+      --bark: #6B4423;
+      --birch: #F6F3EC;
+      --sage: #E6EDE6;
+      --border: #D7CFC0;
+      --ink: #1A1D1B;
+      --muted: #525B55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--birch);
+      color: var(--ink);
+      line-height: 1.58;
+    }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; margin-top: 0; line-height: 1.22; }
+    a { color: var(--pine); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 26px 20px 60px; }
+
+    .hero-head {
+      background: linear-gradient(135deg, var(--pine-deep), var(--pine));
+      color: #F6F3EC;
+      padding: 26px 28px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .hero-brand { display: flex; align-items: center; gap: 16px; }
+    .hero-head h1 { color: #fff; font-size: clamp(24px, 3vw, 32px); margin-bottom: 4px; }
+    .hero-head p { margin: 0; color: #DCE5DC; font-size: 14.5px; max-width: 60ch; }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--bark);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .stat-card.pine { border-top-color: var(--pine); }
+    .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .stat-val { font-family: 'Playfair Display', Georgia, serif; font-size: 23px; font-weight: 700; color: var(--pine); margin: 4px 0; }
+    .stat-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .form-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 8px 24px rgba(26, 29, 27, 0.05);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #C9C1B2;
+      border-radius: 8px;
+      font: 400 14px 'Inter', sans-serif;
+      background: #FCFBF8;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid var(--pine);
+      border-color: var(--pine);
+      background: #fff;
+    }
+
+    .payment-box {
+      background: #F5ECE3;
+      border: 1px solid #DFC9B4;
+      border-left: 4px solid var(--bark);
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 13.5px;
+      margin: 14px 0 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font: 600 14px 'Inter', sans-serif;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-bark { background: var(--bark); color: #fff; }
+    .btn-pine { background: var(--pine); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--pine); }
+
+    .result-panel {
+      display: none;
+      margin-top: 24px;
+      background: #141B17;
+      color: #EDF2EE;
+      border-radius: 12px;
+      padding: 26px;
+      border: 2px solid #3C634E;
+    }
+    .result-panel.visible { display: block; }
+    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+    .r-card {
+      background: #1D2822;
+      border: 1px solid #32473B;
+      border-radius: 9px;
+      padding: 16px;
+      font-size: 13px;
+    }
+    .r-card h4 { color: #B4DBC2; font-family: 'Inter', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+    pre.mono {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #DCE9E0;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+    .check-slip {
+      background: #F6F3EC;
+      color: #1A1D1B;
+      border-radius: 8px;
+      padding: 14px;
+      border: 2px dashed var(--bark);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .summary-strip, .grid-2, .grid-3, .result-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="prototype-bar-mount"></div>
+
+  <div class="container">
+    <header class="hero-head">
+      <div class="hero-brand">
+        <span id="page-logo"></span>
+        <div>
+          <h1>Virginia HOA Resale Certificate Request</h1>
+          <p>Official RWHOA intake aligned with the <strong>Virginia Resale Disclosure Act (Va. Code § 55.1-2307 et seq.)</strong> for home sales in Rolling Woods, Sterling, VA.</p>
+        </div>
+      </div>
+      <a href="../docs/architecture-guide.html" class="btn btn-outline">How This Form Works</a>
+    </header>
+
+    <section class="summary-strip" aria-label="Resale Certificate Terms">
+      <div class="stat-card">
+        <div class="stat-label">RWHOA Certificate Fee</div>
+        <div class="stat-val">$100.00</div>
+        <p>Payable by check to <strong>Rolling Woods Homeowners Association</strong> (within Virginia CICB statutory caps).</p>
+      </div>
+      <div class="stat-card pine">
+        <div class="stat-label">Statutory Delivery Window</div>
+        <div class="stat-val">14 Calendar Days</div>
+        <p>Standardized Virginia CICB Resale Certificate delivered electronically via PDF (or paper on request).</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Check Mailing Address</div>
+        <div class="stat-val" style="font-size:18px;padding:4px 0;">PO Box 753, Sterling, VA</div>
+        <p>20167-0753 &bull; Include Property Address &amp; Lot # on check memo line.</p>
+      </div>
+    </section>
+
+    <form class="form-box" id="resale-form">
+      <h2 style="color:var(--pine);margin-bottom:14px;">1. Requester Information</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="rc-role">Requester Role *</label>
+          <select id="rc-role">
+            <option>Seller / Homeowner</option>
+            <option>Listing Real Estate Agent</option>
+            <option>Title / Settlement Company</option>
+            <option>Closing Attorney</option>
+            <option>Buyer's Agent</option>
+          </select>
+        </div>
+        <div class="field"><label for="rc-name">Full Name *</label><input id="rc-name" required value="Elena Vance"></div>
+        <div class="field"><label for="rc-company">Company / Brokerage / Title Firm</label><input id="rc-company" value="Loudoun Settlement Partners"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="rc-email">Delivery &amp; Confirmation Email(s) *</label><input id="rc-email" type="email" required value="evance@loudounsettlement.example"></div>
+        <div class="field"><label for="rc-phone">Phone Number *</label><input id="rc-phone" type="tel" required value="(703) 555-0174"></div>
+      </div>
+
+      <h2 style="color:var(--pine);margin:18px 0 14px;">2. Property &amp; Settlement Details</h2>
+      <div class="grid-3">
+        <div class="field"><label for="rc-addr">Property Street Address (Sterling, VA 20167) *</label><input id="rc-addr" required value="412 Rolling Woods Way"></div>
+        <div class="field"><label for="rc-lot">Lot Number *</label><input id="rc-lot" required value="23"></div>
+        <div class="field"><label for="rc-closing">Estimated Settlement / Closing Date *</label><input id="rc-closing" type="date" required value="2026-12-18"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="rc-owner">Current Homeowner / Seller Name(s) *</label><input id="rc-owner" required value="Marcus &amp; Priya Chen"></div>
+        <div class="field"><label for="rc-fwd">Seller Forwarding Address / Email (if known)</label><input id="rc-fwd" value="mchen@example.com"></div>
+      </div>
+
+      <h2 style="color:var(--pine);margin:18px 0 14px;">3. Delivery Format &amp; Notes</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="rc-delivery">Preferred Delivery Method *</label>
+          <select id="rc-delivery">
+            <option value="Electronic PDF ($100)">Electronic Delivery (PDF via Email — $100.00)</option>
+            <option value="Paper Copies ($100)">Paper Copies via Mail ($100.00 — specify address below)</option>
+          </select>
+        </div>
+        <div class="field"><label for="rc-paper-addr">Paper Mailing Address (only if requesting paper copies)</label><input id="rc-paper-addr" placeholder="Optional unless paper requested"></div>
+      </div>
+      <div class="field">
+        <label for="rc-notes">Additional Delivery Emails or Special Settlement Instructions</label>
+        <textarea id="rc-notes" rows="2" placeholder="Optional: CC buyer's agent or escrow processor email..."></textarea>
+      </div>
+
+      <div class="payment-box">
+        <strong>Payment &amp; Statutory Timing Notice:</strong> Under Va. Code § 55.1-2307 et seq., the association prepares and delivers the standardized CICB Resale Certificate within <strong>14 calendar days</strong> of written request. Please mail your <strong>$100.00 check</strong> payable to <strong>Rolling Woods Homeowners Association</strong> to <strong>PO Box 753, Sterling, VA 20167-0753</strong> with your Reference ID and Property Address in the memo line.
+        <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;cursor:pointer;font-weight:600;">
+          <input type="checkbox" required checked style="margin-top:3px;">
+          <span>I acknowledge the $100.00 fee and check mailing instructions to PO Box 753, Sterling, VA 20167-0753.</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-bark">Submit Resale Certificate Request &amp; Generate Mailing Instructions</button>
+    </form>
+
+    <section class="result-panel" id="result-panel" aria-live="polite">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8ED1A8;">Request Logged &bull; Confirmation Dispatched</span>
+          <h2 style="color:#fff;margin:2px 0 0;">Resale Certificate Request Submitted</h2>
+        </div>
+        <span id="rc-ref" style="background:#264E38;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;">RWHOA-RC-2026-009</span>
+      </div>
+
+      <div class="result-grid">
+        <div class="r-card">
+          <h4>1. $100 Check Mailing Slip</h4>
+          <div class="check-slip" id="rc-check-slip"></div>
+          <button type="button" id="copy-slip" class="btn btn-outline" style="margin-top:10px;width:100%;padding:8px 12px;font-size:12.5px;">Copy Mailing Instructions</button>
+        </div>
+        <div class="r-card">
+          <h4>2. Board Google Sheet Tracker</h4>
+          <pre class="mono" id="rc-sheet"></pre>
+        </div>
+        <div class="r-card">
+          <h4>3. Emails Sent (Board + Requester)</h4>
+          <pre class="mono" id="rc-emails"></pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../data/site-data.js"></script>
+  <script>
+    (function () {
+      window.renderPrototypeBar("resale", "../");
+      document.getElementById("page-logo").innerHTML = window.renderRwhoaLogo({
+        size: 52, frame: "#F6F3EC", pine: "#BCE0D0", bark: "#D49A6A", highlight: "#1B3B2B"
+      });
+
+      var slipCopyText = "";
+      document.getElementById("resale-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var refId = "RWHOA-RC-2026-" + String(Math.floor(10 + Math.random() * 89)).padStart(3, "0");
+        var today = new Date();
+        var due = new Date(today.getTime() + 14 * 86400000);
+        var reqDate = today.toISOString().slice(0, 10);
+        var dueDate = due.toISOString().slice(0, 10);
+        var addr = document.getElementById("rc-addr").value;
+        var lot = document.getElementById("rc-lot").value;
+        var reqName = document.getElementById("rc-name").value;
+        var reqEmail = document.getElementById("rc-email").value;
+        var role = document.getElementById("rc-role").value;
+        var delivery = document.getElementById("rc-delivery").value;
+
+        slipCopyText =
+          "Payable to: Rolling Woods Homeowners Association\n" +
+          "Amount: $100.00\n" +
+          "Mail to: PO Box 753, Sterling, VA 20167-0753\n" +
+          "Memo: " + refId + " | Lot " + lot + " (" + addr + ")";
+
+        document.getElementById("rc-ref").textContent = refId;
+        document.getElementById("rc-check-slip").innerHTML =
+          "<strong>Payable To:</strong> Rolling Woods Homeowners Association<br>" +
+          "<strong>Amount:</strong> $100.00<br>" +
+          "<strong>Mail To:</strong> PO Box 753, Sterling, VA 20167-0753<br>" +
+          "<strong>Memo Line:</strong> <code>" + refId + " / Lot " + lot + " — " + addr + "</code>";
+
+        document.getElementById("rc-sheet").textContent =
+          "Sheet: RWHOA_Resale_Tracker\n" +
+          "----------------------------\n" +
+          "Ref_ID:           " + refId + "\n" +
+          "Request_Date:     " + reqDate + "\n" +
+          "14_Day_Deadline:  " + dueDate + "\n" +
+          "Property:         Lot " + lot + " (" + addr + ")\n" +
+          "Requester:        " + reqName + " (" + role + ")\n" +
+          "Delivery:         " + delivery + "\n" +
+          "Fee_Amount:       $100.00\n" +
+          "Payment_Status:   Awaiting Check (PO Box 753)\n" +
+          "Cert_Status:      Open — Inspection Needed";
+
+        document.getElementById("rc-emails").textContent =
+          "[1] TO BOARD: board@rollingwoodshoa.org\n" +
+          "    SUBJ: [Resale " + refId + "] Lot " + lot + " — Due " + dueDate + "\n\n" +
+          "[2] TO REQUESTER: " + reqEmail + "\n" +
+          "    SUBJ: RWHOA Resale Request Confirmed (" + refId + ")\n" +
+          "    Includes $100 check instructions & 14-day timeline.";
+
+        var panel = document.getElementById("result-panel");
+        panel.classList.add("visible");
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      document.getElementById("copy-slip").addEventListener("click", function () {
+        var btn = this;
+        if (navigator.clipboard && slipCopyText) {
+          navigator.clipboard.writeText(slipCopyText).then(function () {
+            btn.textContent = "Copied to Clipboard!";
+            setTimeout(function () { btn.textContent = "Copy Mailing Instructions"; }, 1800);
+          });
+        } else {
+          btn.textContent = "See Check Slip Above";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

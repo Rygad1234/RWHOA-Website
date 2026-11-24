@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0",
+  "syncSource": "Google Drive Auto-Sync Manifest (Add-On 5)",
+  "generatedAt": "2026-11-23T20:00:00-05:00",
+  "sourceFolderUrl": "https://drive.google.com/embeddedfolderview?id=0B69cA3joidzXbnU2R0JuanFqeTA&resourcekey=0-1XIdPrTaDHoXp-i1s178Dw#list",
+  "categories": [
+    { "id": "all", "label": "All Documents" },
+    { "id": "governing", "label": "Governing Docs" },
+    { "id": "architectural", "label": "Architectural & Exterior" },
+    { "id": "policies", "label": "Policies & Map" },
+    { "id": "annual", "label": "Annual Meetings & Budgets" }
+  ],
+  "documents": [
+    {
+      "id": "doc-arch-guidelines",
+      "title": "Architectural Guidelines & Instructions",
+      "category": "architectural",
+      "fileName": "12.1 - RWHOA Architecture Guidelines-Eff Feb 2024.pdf",
+      "updatedDate": "2024-02-19",
+      "badge": "Current • Eff. Feb 2024",
+      "status": "current",
+      "driveUrl": "https://drive.google.com/file/d/1B0H-OXKaXVY2WW0oedLgGjGt315N7G08/view",
+      "summary": "Rules, exterior modification standards, 60-day review process, and original printable Request for Architectural Change form (page 12)."
+    },
+    {
+      "id": "doc-declarations",
+      "title": "Declaration of Covenants, Conditions & Restrictions",
+      "category": "governing",
+      "fileName": "11.1 - Filed 2002 RWHOA Declarations of Covenants.pdf",
+      "updatedDate": "2002-01-01",
+      "badge": "Recorded 2002",
+      "status": "current",
+      "driveUrl": "https://drive.google.com/embeddedfolderview?id=0B69cA3joidzXbnU2R0JuanFqeTA&resourcekey=0-1XIdPrTaDHoXp-i1s178Dw#list",
+      "summary": "Filed 2002 RWHOA Declaration of Covenants establishing property use, assessments, and architectural control authority."
+    },
+    {
+      "id": "doc-bylaws",
+      "title": "Association Bylaws",
+      "category": "governing",
+      "fileName": "10.1 - Bylaws.pdf",
+      "updatedDate": "2002-01-01",
+      "badge": "Governing",
+      "status": "current",
+      "driveUrl": "https://drive.google.com/embeddedfolderview?id=0B69cA3joidzXbnU2R0JuanFqeTA&resourcekey=0-1XIdPrTaDHoXp-i1s178Dw#list",
+      "summary": "RWHOA governance rules covering Board elections, member voting, quorum, officer duties, and meeting procedures."
+    },
+    {
+      "id": "doc-articles",
+      "title": "Articles of Incorporation",
+      "category": "governing",
+      "fileName": "09.1 - 2002 RWHOA Articles of Incorporation.pdf",
+      "updatedDate": "2002-01-01",
+      "badge": "Filed 2002",
+      "status": "current",
+      "driveUrl": "https://drive.google.com/embeddedfolderview?id=0B69cA3joidzXbnU2R0JuanFqeTA&resourcekey=0-1XIdPrTaDHoXp-i1s178Dw#list",
+      "summary": "Virginia State Corporation Commission incorporation record for Rolling Woods Homeowners Association."
+    },
+    {
+      "id": "doc-checklist",
+      "title": "Covenants Conformance Checklist",
+      "category": "architectural",
+      "fileName": "04.1 - RWHOA Covenants Conformance Checklist v2015.pdf",
+      "updatedDate": "2015-01-01",
+      "badge": "Reference",
+      "status": "current",
+      "driveUrl": "https://drive.google.com/embeddedfolderview?id=0B69cA3joidzXbnU2R0JuanFqeTA&resourcekey=0-1XIdPrTaDHoXp-i1s178Dw#list",
+      "summary": "Exterior conformance checklist used during property inspections and homeowner self-audits."
+    },
+    {
+      "id": "doc-complaint-policy",
+      "title": "Policy Resolution 02 — Internal Complaint Procedure",
+      "category": "policies",
+      "fileName": "13.1 - RWHOA Policy Resolution 02 - Internal Complaint Procedure - Final.pdf",
+      "updatedDate": "2016-11-22",
+      "badge": "Policy",
+      "status": "current",
+      "driveUrl": "https://drive.google.com/embeddedfolderview?id=0B69cA3joidzXbnU2R0JuanFqeTA&resourcekey=0-1XIdPrTaDHoXp-i1s178Dw#list",
+      "summary": "Virginia-mandated formal written complaint procedure and Board review timeline."
+    },
+    {
+      "id": "doc-site-plan",
+      "title": "Rolling Woods Neighborhood Site Plan & Lot Map",
+      "category": "policies",
+      "fileName": "16.1 - Rolling Woods HOA Site Plan v2.pdf",
+      "updatedDate": "2016-11-22",
+      "badge": "Community Map",
+      "status": "current",
+      "driveUrl": "https://drive.google.com/embeddedfolderview?id=0B69cA3joidzXbnU2R0JuanFqeTA&resourcekey=0-1XIdPrTaDHoXp-i1s178Dw#list",
+      "summary": "Subdivision plat showing lot numbers, street boundaries, and RWHOA common areas in Sterling, VA."
+    },
+    {
+      "id": "doc-annual-2026-sample",
+      "title": "2026 Annual Meeting & Budget Package (Sample)",
+      "category": "annual",
+      "fileName": "2026 RWHOA Annual Meeting Package (Sample).pdf",
+      "updatedDate": "2026-01-26",
+      "badge": "Sample 2026",
+      "status": "current",
+      "driveUrl": "https://drive.google.com/file/d/1soq2JnRihBOKsl7Jmr_Ayxl1jUHm8uyC/view?usp=drive_link",
+      "summary": "Example placeholder showing how the 2026 Annual Meeting Notice, Proxy, and Approved Budget appear once synced from Drive."
+    },
+    {
+      "id": "doc-annual-2025",
+      "title": "2025 Annual Meeting Package & Financial Statements",
+      "category": "annual",
+      "fileName": "2025 RWHOA Annual Meeting Package.pdf",
+      "updatedDate": "2025-01-26",
+      "badge": "2025 Archive",
+      "status": "current",
+      "driveUrl": "https://drive.google.com/file/d/1soq2JnRihBOKsl7Jmr_Ayxl1jUHm8uyC/view?usp=drive_link",
+      "summary": "2025 Annual Meeting notice, proxy form, 2024 actuals, 2025 operating budget ($12,500 assessments), and balance sheet."
+    },
+    {
+      "id": "doc-bod-refresh",
+      "title": "Current Board of Directors & CICB Registration",
+      "category": "policies",
+      "fileName": "05.1 / 06.1 - Board List & DPOR CICB License (Refresh Pending)",
+      "updatedDate": "2016-11-22",
+      "badge": "Refresh Planned",
+      "status": "archive-review",
+      "driveUrl": "https://drive.google.com/embeddedfolderview?id=0B69cA3joidzXbnU2R0JuanFqeTA&resourcekey=0-1XIdPrTaDHoXp-i1s178Dw#list",
+      "summary": "Existing folder holds 2015–2016 files; flagged for Board refresh before launch to reflect current officers and active Virginia CICB registration."
+    }
+  ]
+}

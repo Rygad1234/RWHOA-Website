@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "syncSource": "Google Drive Auto-Sync Manifest (Add-On 5)",
+  "generatedAt": "2026-11-23T20:00:00-05:00",
+  "sourceFolderUrl": "https://drive.google.com/embeddedfolderview?id=1SsYoNgFbOieJRugyUPIwDWVs4nSpRvkX#list",
+  "upcoming": [
+    {
+      "id": "mtg-2027-01",
+      "title": "Q1 Board of Directors Meeting (Sample)",
+      "date": "2027-01-20",
+      "displayDate": "Wednesday, January 20, 2027",
+      "time": "7:00 PM EST",
+      "location": "Virtual via Zoom (link emailed via Google Group 48 hrs prior)",
+      "agendaStatus": "Agenda posted 7 days prior",
+      "notes": "Quarterly financial review, 2027 assessment mailing schedule, and ACC submissions."
+    },
+    {
+      "id": "mtg-2027-03",
+      "title": "2027 Annual Homeowners Meeting (Sample)",
+      "date": "2027-03-31",
+      "displayDate": "Wednesday, March 31, 2027",
+      "time": "7:00 PM EDT",
+      "location": "Virtual via Zoom (register or contact board@rollingwoodshoa.org)",
+      "agendaStatus": "Annual Package mailed & posted in Feb",
+      "notes": "Annual budget review, Board elections, and community open forum."
+    }
+  ],
+  "archiveByYear": {
+    "2026 (Sample)": [
+      {
+        "date": "2026-10-21",
+        "title": "Q4 Board Meeting Agenda & Approved Minutes (Sample)",
+        "type": "Agenda & Minutes",
+        "url": "#meetings",
+        "isSample": true
+      },
+      {
+        "date": "2026-07-15",
+        "title": "Q3 Board Meeting Agenda & Approved Minutes (Sample)",
+        "type": "Agenda & Minutes",
+        "url": "#meetings",
+        "isSample": true
+      },
+      {
+        "date": "2026-03-31",
+        "title": "2026 Annual Meeting Minutes (Sample)",
+        "type": "Annual Meeting",
+        "url": "#meetings",
+        "isSample": true
+      }
+    ],
+    "2023 (Existing Live File)": [
+      {
+        "date": "2023-04-12",
+        "title": "RWHOA BOD Meeting Agenda 20230412 - Final.pdf",
+        "type": "Agenda",
+        "url": "https://drive.google.com/embeddedfolderview?id=1SsYoNgFbOieJRugyUPIwDWVs4nSpRvkX#list",
+        "isSample": false
+      }
+    ]
+  }
+}

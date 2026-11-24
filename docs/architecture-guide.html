@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture &amp; Form Creation Guide (Option A vs C + Drive Auto-Sync) — RWHOA</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pine: #1B3B2B;
+      --pine-deep: #12281D;
+      --bark: #6B4423;
+      --birch: #F6F3EC;
+      --sage: #E6EDE6;
+      --border: #D7CFC0;
+      --ink: #1A1D1B;
+      --muted: #525B55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--birch);
+      color: var(--ink);
+      line-height: 1.62;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; margin-top: 0; line-height: 1.22; color: var(--pine); }
+    a { color: var(--pine); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 26px 20px 60px; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--pine-deep), var(--pine));
+      color: #F6F3EC;
+      padding: 28px 30px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .hero h1 { color: #fff; font-size: clamp(24px, 3vw, 33px); margin-bottom: 4px; }
+    .hero p { margin: 0; color: #DCE5DC; max-width: 64ch; font-size: 14.5px; }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    .option-box {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--pine);
+      border-radius: 10px;
+      padding: 18px;
+      background: #FAF8F3;
+    }
+    .option-box.bark { border-top-color: var(--bark); }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: var(--pine);
+      margin-bottom: 8px;
+    }
+    .pill.bark { background: #F4E6DA; color: var(--bark); }
+
+    pre.code {
+      background: #141B17;
+      color: #DCE9E0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      overflow-x: auto;
+      line-height: 1.5;
+      margin: 12px 0 0;
+    }
+
+    .flow-diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      margin: 16px 0 6px;
+    }
+    .flow-node {
+      background: var(--sage);
+      border: 1px solid #C2D1C4;
+      border-radius: 9px;
+      padding: 14px;
+      font-size: 13px;
+    }
+    .flow-arrow { font-weight: 700; color: var(--bark); font-size: 18px; text-align: center; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #FAF8F3; color: var(--pine); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      text-decoration: none;
+      background: #fff;
+      color: var(--pine);
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-3, .flow-diagram { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="prototype-bar-mount"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span id="page-logo"></span>
+        <div>
+          <h1>Site Architecture &amp; Form Creation Guide</h1>
+          <p>How Option A vs. Option C form creation works, how all ACC submission paths share one Google Drive/Sheet store, and how Add-On 5 (Drive Auto-Sync) powers Documents &amp; Meetings.</p>
+        </div>
+      </div>
+      <a href="../index.html" class="btn">&larr; Back to Review Hub</a>
+    </header>
+
+    <!-- SECTION 1: OPTION A VS OPTION C FORM CREATION -->
+    <section class="card">
+      <h2>1. How Form Creation &amp; Editing Works: Option A vs. Option C</h2>
+      <p style="color:var(--muted);">Both options deploy the exact same fast, <strong>$0/mo static website</strong> from GitHub (Cloudflare Pages or Netlify) and keep your Google Workspace (<code>board@rollingwoodshoa.org</code>, Google Groups, and Google Drive) intact. The difference is <strong>who builds and edits the forms</strong>:</p>
+
+      <div class="grid-2">
+        <div class="option-box">
+          <span class="pill">Option A &bull; $0/mo Total Cost</span>
+          <h3>JSON-Configured Forms + Google Apps Script</h3>
+          <p style="font-size:13.5px;color:var(--muted);">Forms live in the GitHub repo and read simple settings (fee amounts, categories, instructions) from a readable config file. Submissions post to a private <strong>Google Apps Script Web App</strong> inside your HOA Google Workspace—so residents upload photos/PDFs <strong>without signing into Google</strong>.</p>
+          <ul style="font-size:13.5px;color:var(--muted);padding-left:18px;margin:8px 0;">
+            <li><strong>Simple edits:</strong> Updating the Resale fee (e.g., $100 &rarr; $125) or adding a project category is a 30-second text edit in GitHub's web editor.</li>
+            <li><strong>ACC Approach 1 advantage:</strong> Supports two-neighbor email verification links, unique tokens, and "Pending vs. Complete" Sheet state tracking at <strong>$0/mo</strong>.</li>
+          </ul>
+          <pre class="code">// Example: config/forms-config.json (easy Board edit)
+{
+  "resaleCertificateFee": 100,
+  "resalePayee": "Rolling Woods Homeowners Association",
+  "mailingAddress": "PO Box 753, Sterling, VA 20167-0753",
+  "accCategories": ["Fence / Gate", "Deck / Patio", "Roof", "Siding / Paint"]
+}</pre>
+        </div>
+
+        <div class="option-box bark">
+          <span class="pill bark">Option C &bull; $0 to ~$15–$39/mo</span>
+          <h3>Option A Site + Visual Form Builder (Tally / Fillout / Jotform)</h3>
+          <p style="font-size:13.5px;color:var(--muted);">The main site still lives in GitHub at $0/mo, while the ACC and Resale pages embed a visual drag-and-drop form builder. Non-technical Board volunteers can add or reorder form questions in a browser UI with zero code.</p>
+          <ul style="font-size:13.5px;color:var(--muted);padding-left:18px;margin:8px 0;">
+            <li><strong>Great for Approach 4 &amp; Resale:</strong> Free tiers of Tally or Fillout easily handle the <strong>$100 Resale Request</strong>, <strong>ACC Approach 4 (Fillable PDF + Upload)</strong>, and <strong>Paper Uploads</strong> with Google Drive/Sheet sync.</li>
+            <li><strong>Watch-out for Approach 1:</strong> Automated multi-party email routing (sending separate approval links to Neighbor 1 &amp; Neighbor 2) usually requires paid plans (~$15–$39/mo).</li>
+          </ul>
+          <pre class="code">Best Pairing Rule of Thumb:
+• Pick ACC Approach 1 (Hybrid Email Links)  ──▶ Option A ($0/mo Apps Script)
+• Pick ACC Approach 4 (Fillable PDF Upload) ──▶ Option A ($0) OR Option C ($0 free tier)</pre>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Decision Factor</th><th>Option A (GitHub + Apps Script)</th><th>Option C (GitHub + Tally / Fillout)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Board editing a form question</strong></td><td>Edit a clean JSON/HTML file in GitHub (or ask a technical volunteer)</td><td>Drag-and-drop visual form editor (no GitHub needed)</td></tr>
+          <tr><td><strong>File uploads without Google sign-in</strong></td><td>Yes (via Apps Script Web App)</td><td>Yes (built into Tally / Fillout)</td></tr>
+          <tr><td><strong>ACC Approach 1 (2-Neighbor Email Links)</strong></td><td>$0/mo (custom Apps Script token logic)</td><td>Typically requires paid plan ($15–$39/mo)</td></tr>
+          <tr><td><strong>ACC Approach 4 &amp; Resale ($100)</strong></td><td>$0/mo</td><td>$0/mo on free tier</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 2: UNIFIED BACKEND DATA STORE -->
+    <section class="card">
+      <h2>2. Unified Backend Data Store (All ACC Channels &rarr; One Place)</h2>
+      <p style="color:var(--muted);">Whether a homeowner uses <strong>Approach 1 (Hybrid)</strong>, <strong>Approach 4 (Fillable PDF Upload)</strong>, or submits a <strong>Completed Paper Form</strong> (uploaded by the resident or digitized by a Board officer), every path writes into the <strong>exact same Google Drive archive and Google Sheet tracker</strong>:</p>
+      <div class="flow-diagram">
+        <div class="flow-node">
+          <strong>3 Intake Channels</strong><br>
+          &bull; Approach 1 (Hybrid Online)<br>
+          &bull; Approach 4 (Signed PDF + Plans)<br>
+          &bull; Completed Paper Request Upload
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node">
+          <strong>Unified Normalizer</strong><br>
+          Assigns <code>ACC-YYYY-###</code> ID, calculates <strong>60-day</strong> deadline, packages form data + attachments.
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node">
+          <strong>Single Google Workspace Store</strong><br>
+          &bull; Drive Folder: <code>ACC/2026/ACC-2026-014_Lot18/</code><br>
+          &bull; Sheet Row: <code>RWHOA_ACC_Tracker</code><br>
+          &bull; Email Alert: <code>board@rollingwoodshoa.org</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ADD-ON 5 DRIVE AUTO-SYNC -->
+    <section class="card">
+      <h2>3. Add-On 5: Zero-Code Google Drive Auto-Sync (Already Wired Into This Prototype)</h2>
+      <p style="color:var(--muted);">Right now, every document list and meeting archive across Concepts 1–4 reads from <code>data/documents.json</code> and <code>data/meetings.json</code> (mirrored in <code>data/site-data.js</code>). Because that separation is already built in, activating <strong>Add-On 5</strong> after design sign-off requires zero redesign:</p>
+      <div class="grid-2">
+        <div class="option-box">
+          <span class="pill">Mode 1: Live Apps Script Feed</span>
+          <h3>Instant Sync from Drive Folders</h3>
+          <p style="font-size:13.5px;color:var(--muted);">A small Google Apps Script reads your designated Drive folders (<code>HOA Documents/</code>, <code>Meetings/2026/</code>) and outputs the exact JSON structure used today. Board officers simply upload or rename a PDF in Drive and the website updates automatically.</p>
+        </div>
+        <div class="option-box bark">
+          <span class="pill bark">Mode 2: Nightly GitHub Action Rebuild</span>
+          <h3>Static Speed + Zero Runtime Latency</h3>
+          <p style="font-size:13.5px;color:var(--muted);">A free scheduled GitHub Action checks the shared Drive folders daily (or on-click), regenerates <code>data/documents.json</code> and <code>data/meetings.json</code>, and redeploys automatically—keeping page loads instant and resilient.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DEDICATED HOA GITHUB ACCOUNT HANDOFF -->
+    <section class="card">
+      <h2>4. Portable Deployment for Your Dedicated HOA GitHub Account</h2>
+      <p style="color:var(--muted);margin-bottom:0;">This repository uses strictly relative links (<code>./</code> and <code>../</code>) with zero hardcoded personal URLs or secrets. While we iterate in <code>Rygad1234/RWHOA-Website</code>, moving to your dedicated HOA-owned GitHub account and connecting Cloudflare Pages / Netlify + <code>www.rollingwoodshoa.org</code> DNS (keeping Google Workspace email &amp; Google Groups MX records untouched) is a clean one-step transfer.</p>
+    </section>
+  </div>
+
+  <script src="../data/site-data.js"></script>
+  <script>
+    window.renderPrototypeBar("guide", "../");
+    document.getElementById("page-logo").innerHTML = window.renderRwhoaLogo({
+      size: 52, frame: "#F6F3EC", pine: "#BCE0D0", bark: "#D49A6A", highlight: "#1B3B2B"
+    });
+  </script>
+</body>
+</html>

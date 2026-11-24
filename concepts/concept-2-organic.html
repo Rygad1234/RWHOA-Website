@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept 2: Warm Organic Editorial — Rolling Woods HOA</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --moss: #2E4A36;
+      --moss-deep: #213727;
+      --cedar: #7C4D2B;
+      --cedar-soft: #96613A;
+      --espresso: #231F1D;
+      --linen: #FAF6F0;
+      --clay: #EFE8DC;
+      --lichen: #8E9E7F;
+      --border: #E2D9C9;
+      --muted: #5F5953;
+      --logo-frame: #231F1D;
+      --logo-pine: #2E4A36;
+      --logo-bark: #7C4D2B;
+      --logo-highlight: #FAF6F0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--linen);
+      color: var(--espresso);
+      line-height: 1.68;
+    }
+    h1, h2, h3, h4, .editorial {
+      font-family: 'Newsreader', Georgia, serif;
+      line-height: 1.18;
+      margin-top: 0;
+    }
+    a { color: var(--moss); }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Floating Pill Navigation */
+    .header-wrap { padding: 18px 24px 0; max-width: 1188px; margin: 0 auto; }
+    .pill-header {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 8px 28px rgba(35, 31, 29, 0.06);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--espresso); }
+    .brand strong { font-family: 'Newsreader', Georgia, serif; font-size: 20px; font-weight: 600; color: var(--moss); display: block; }
+    .brand span { font-size: 11.5px; color: var(--cedar); font-weight: 600; letter-spacing: 0.04em; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; font-size: 13.5px; font-weight: 600; color: var(--espresso); }
+    .nav-links a:hover { color: var(--cedar); }
+    .pill-cta {
+      background: var(--cedar);
+      color: #fff !important;
+      padding: 9px 16px;
+      border-radius: 999px;
+    }
+    .pill-cta:hover { background: var(--cedar-soft); }
+    .mobile-toggle {
+      display: none;
+      background: var(--clay);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: 600 13px 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    /* Open Botanical Editorial Hero */
+    .hero {
+      position: relative;
+      padding: 58px 0 54px;
+      overflow: hidden;
+    }
+    .hero-watermark {
+      position: absolute;
+      right: -40px;
+      top: -10px;
+      width: 440px;
+      height: 440px;
+      opacity: 0.075;
+      pointer-events: none;
+      transform: rotate(-8deg);
+    }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 38px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .kicker-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--clay);
+      color: var(--cedar);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(34px, 4.5vw, 52px); color: var(--moss-deep); margin-bottom: 18px; font-weight: 500; }
+    .hero h1 em { font-style: italic; color: var(--cedar); }
+    .hero p.lead { font-size: 16.5px; color: var(--muted); max-width: 54ch; margin: 0 0 26px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: transform .15s;
+    }
+    .btn-pill:hover { transform: translateY(-2px); }
+    .btn-cedar { background: var(--cedar); color: #fff; }
+    .btn-moss { background: var(--moss); color: #fff; }
+    .btn-linen { background: #fff; color: var(--moss); border-color: var(--border); }
+
+    /* Custom Layered Woodland SVG Illustration Card */
+    .woodland-panel {
+      background: linear-gradient(160deg, #E8EFE4 0%, #EFE8DC 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 18px 42px rgba(46, 74, 54, 0.08);
+    }
+    .woodland-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(35, 31, 29, 0.1);
+    }
+
+    /* Rounded Organic Service Cards */
+    .organic-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+    .org-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .15s, border-color .15s;
+    }
+    .org-card:hover { transform: translateY(-3px); border-color: var(--lichen); }
+    .org-dot { width: 34px; height: 6px; border-radius: 99px; background: var(--lichen); margin-bottom: 14px; }
+    .org-dot.cedar { background: var(--cedar); }
+    .org-card h3 { font-size: 21px; color: var(--moss-deep); margin-bottom: 8px; }
+    .org-card p { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
+    .org-card span.go { font-weight: 700; font-size: 13px; color: var(--cedar); }
+
+    /* Editorial Sections */
+    section.ed-sec { padding: 54px 0; }
+    .clay-band {
+      background: var(--clay);
+      border-radius: 32px;
+      padding: 36px;
+      border: 1px solid var(--border);
+    }
+    .sec-title { font-size: 32px; color: var(--moss-deep); margin-bottom: 8px; font-weight: 500; }
+    .sec-intro { color: var(--muted); max-width: 60ch; margin: 0 0 24px; font-size: 15px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .soft-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+    }
+    .moss-box {
+      background: var(--moss);
+      color: var(--linen);
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .moss-box h3 { color: #fff; font-size: 24px; margin-bottom: 8px; }
+
+    /* Documents */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; justify-content: space-between; }
+    .chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font: 600 13px 'Plus Jakarta Sans', sans-serif;
+      color: var(--espresso);
+      cursor: pointer;
+    }
+    .chip.active { background: var(--moss); color: #fff; border-color: var(--moss); }
+    .search-pill {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      min-width: 240px;
+      font: 400 13.5px 'Plus Jakarta Sans', sans-serif;
+      background: #fff;
+    }
+    .doc-stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .doc-tile {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .doc-tile h3 { font-size: 19px; color: var(--moss-deep); margin: 0; }
+    .tag-soft { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #EAEFE6; color: var(--moss); }
+    .tag-soft.warn { background: #F4E6DA; color: var(--cedar); }
+
+    /* Rounded Woodland Footer Container */
+    .footer-shell { padding: 18px 24px 36px; max-width: 1188px; margin: 0 auto; }
+    .organic-footer {
+      background: linear-gradient(145deg, var(--espresso) 0%, var(--moss-deep) 100%);
+      color: #EAE4D9;
+      border-radius: 28px;
+      padding: 36px;
+    }
+    .footer-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+    .organic-footer a { color: #D7E2CF; text-decoration: none; display: block; margin-bottom: 7px; font-size: 14px; }
+    .organic-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 940px) {
+      .hero-layout, .two-col, .doc-stack, .footer-cols { grid-template-columns: 1fr; }
+      .organic-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .pill-header { border-radius: 22px; flex-wrap: wrap; }
+      .mobile-toggle { display: inline-block; }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: flex-start; padding-top: 10px; }
+      .nav-links.open { display: flex; }
+      .organic-grid-4 { grid-template-columns: 1fr; }
+      .clay-band, .organic-footer { padding: 22px; border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="prototype-bar-mount"></div>
+
+  <div class="header-wrap">
+    <header class="pill-header">
+      <a href="#top" class="brand">
+        <span id="header-logo"></span>
+        <span>
+          <strong>Rolling Woods</strong>
+          <span>Homeowners Association &bull; Sterling, VA</span>
+        </span>
+      </a>
+      <button type="button" class="mobile-toggle" id="mobile-toggle">Menu</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#services">Services</a>
+        <a href="#news">Community News</a>
+        <a href="#documents">Documents</a>
+        <a href="#meetings">Meetings</a>
+        <a href="#contact">Contact</a>
+        <a href="../forms/acc-comparison.html" class="pill-cta">ACC Request</a>
+      </nav>
+    </header>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-watermark" id="hero-watermark" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div>
+          <span class="kicker-soft">Concept 2 &bull; Warm Organic Editorial</span>
+          <h1>A connected <em>woodland neighborhood</em> in the heart of Sterling.</h1>
+          <p class="lead">Designed for neighbors first: submit exterior improvement requests with photos and neighbor acknowledgements, request a Virginia Resale Certificate, and stay in step with the Board.</p>
+          <div class="btn-row">
+            <a href="../forms/acc-comparison.html" class="btn-pill btn-cedar">Start Architectural Request</a>
+            <a href="../forms/resale-certificate.html" class="btn-pill btn-moss">Order Resale Certificate ($100)</a>
+            <a href="#documents" class="btn-pill btn-linen">Explore Documents</a>
+          </div>
+        </div>
+        <div class="woodland-panel">
+          <!-- Custom SVG woodland scenic artwork inspired by Rolling Woods' pine trees -->
+          <svg viewBox="0 0 420 260" width="100%" role="img" aria-label="Illustrated pine hills and neighborhood rooftops in Rolling Woods">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DCE6D8"/>
+                <stop offset="100%" stop-color="#FAF6F0"/>
+              </linearGradient>
+            </defs>
+            <rect width="420" height="260" rx="18" fill="url(#skyGrad)"/>
+            <circle cx="332" cy="64" r="30" fill="#F2DEC1" opacity="0.9"/>
+            <path d="M0 190 Q110 138 220 176 T420 165 L420 260 L0 260 Z" fill="#C7D4BE"/>
+            <path d="M0 212 Q140 168 270 202 T420 194 L420 260 L0 260 Z" fill="#8E9E7F"/>
+            <!-- Stylized Pine Silhouettes -->
+            <g fill="#2E4A36">
+              <polygon points="56,112 36,192 76,192"/>
+              <polygon points="56,142 32,208 80,208"/>
+              <polygon points="108,128 92,196 124,196"/>
+              <polygon points="354,104 330,192 378,192"/>
+              <polygon points="354,136 326,210 382,210"/>
+            </g>
+            <!-- Neighborhood homes nestled among pines -->
+            <g transform="translate(155 154)">
+              <polygon points="38,0 0,28 76,28" fill="#7C4D2B"/>
+              <rect x="8" y="28" width="60" height="36" rx="2" fill="#FAF6F0" stroke="#231F1D" stroke-width="1.5"/>
+              <rect x="20" y="38" width="14" height="14" fill="#8E9E7F"/>
+              <rect x="44" y="40" width="12" height="24" fill="#7C4D2B"/>
+            </g>
+            <g transform="translate(244 166)">
+              <polygon points="30,0 0,22 60,22" fill="#231F1D"/>
+              <rect x="6" y="22" width="48" height="28" rx="2" fill="#EFE8DC" stroke="#231F1D" stroke-width="1.5"/>
+              <rect x="16" y="30" width="11" height="11" fill="#2E4A36"/>
+              <rect x="34" y="32" width="10" height="18" fill="#7C4D2B"/>
+            </g>
+            <path d="M0 230 Q180 212 420 234 L420 260 L0 260 Z" fill="#2E4A36"/>
+          </svg>
+          <div class="woodland-caption">
+            <span><strong>Rolling Woods</strong> &bull; Sterling, VA</span>
+            <span>PO Box 753 &bull; board@rollingwoodshoa.org</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container" id="services">
+        <div class="organic-grid-4">
+          <a href="../forms/acc-comparison.html" class="org-card">
+            <div><div class="org-dot cedar"></div><h3>Architectural Form</h3><p>Submit fences, decks, siding, roof, or tree requests with photos and neighbor sign-offs.</p></div>
+            <span class="go">Compare Form Options &rarr;</span>
+          </a>
+          <a href="../forms/resale-certificate.html" class="org-card">
+            <div><div class="org-dot"></div><h3>Resale Certificate</h3><p>Virginia CICB Resale Packet ($100 check) with 14-day Board deadline tracking.</p></div>
+            <span class="go">Request Online &rarr;</span>
+          </a>
+          <a href="#documents" class="org-card">
+            <div><div class="org-dot cedar"></div><h3>Governing Library</h3><p>Covenants, Bylaws, Feb 2024 Guidelines, Complaint Policy, and Lot Map.</p></div>
+            <span class="go">Browse Files &darr;</span>
+          </a>
+          <a href="https://groups.google.com/a/rollingwoodshoa.org/g/rwhoa-announcements" target="_blank" rel="noopener" class="org-card">
+            <div><div class="org-dot"></div><h3>Google Group Alerts</h3><p>Stay notified of annual meetings, assessments, and seasonal reminders.</p></div>
+            <span class="go">Join Announcements &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-sec" id="news">
+      <div class="container">
+        <div class="clay-band">
+          <div class="two-col">
+            <div class="soft-box">
+              <span class="kicker-soft" style="margin-bottom:10px;">Community Notes</span>
+              <h2 class="sec-title" style="font-size:26px;">Neighborhood Announcements</h2>
+              <div id="announcements-mount"></div>
+              <div class="btn-row" style="margin-top:16px;">
+                <a href="mailto:rwhoa-announcements+subscribe@rollingwoodshoa.org?subject=Join%20RWHOA%20Announcements" class="btn-pill btn-linen">Email Subscribe</a>
+                <a href="https://www.facebook.com/groups/206367492726275" target="_blank" rel="noopener" class="btn-pill btn-linen">Facebook Group</a>
+              </div>
+            </div>
+            <div class="moss-box" id="upcoming-meeting-mount"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-sec" id="documents">
+      <div class="container">
+        <h2 class="sec-title">HOA Document Collection</h2>
+        <p class="sec-intro">Structured for future <strong>Add-On 5 Google Drive Auto-Sync</strong>—when Board officers upload updated PDFs to Drive, these cards refresh automatically.</p>
+        <div class="filter-row">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="doc-filters"></div>
+          <input type="search" class="search-pill" id="doc-search" placeholder="Filter documents...">
+        </div>
+        <div class="doc-stack" id="docs-grid"></div>
+      </div>
+    </section>
+
+    <section class="ed-sec" id="meetings">
+      <div class="container">
+        <div class="two-col">
+          <div class="soft-box">
+            <h2 class="sec-title" style="font-size:26px;">Meeting Agendas &amp; Minutes</h2>
+            <p style="font-size:14px;color:var(--muted);">Yearly record of Board and Annual Meetings.</p>
+            <div id="archive-mount"></div>
+          </div>
+          <div class="soft-box" id="contact">
+            <h2 class="sec-title" style="font-size:26px;">Contact &amp; Board Directory</h2>
+            <p style="font-size:14.5px;color:var(--muted);">Whether you are planning an exterior project, ordering a $100 Virginia Resale Certificate, or welcoming a new neighbor, the RWHOA Board is happy to help.</p>
+            <p style="font-size:14.5px;"><strong>Email:</strong> <a href="mailto:board@rollingwoodshoa.org">board@rollingwoodshoa.org</a><br><strong>Mailing Address:</strong> PO Box 753, Sterling, VA 20167-0753</p>
+            <div class="btn-row" style="margin-top:16px;">
+              <a href="../forms/acc-comparison.html" class="btn-pill btn-cedar">ACC Request Mockups</a>
+              <a href="../forms/resale-certificate.html" class="btn-pill btn-moss">Resale Form ($100)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-shell">
+    <footer class="organic-footer">
+      <div class="footer-cols">
+        <div>
+          <h3 style="color:#fff;font-size:22px;margin-bottom:8px;">Rolling Woods Homeowners Association</h3>
+          <p style="font-size:14px;color:#D5CFC4;margin:0 0 10px;">Sterling, Virginia &bull; PO Box 753, Sterling, VA 20167-0753</p>
+          <p style="font-size:12.5px;color:#A9B5A4;margin:0;">Concept 2 Preview: Warm Organic Editorial</p>
+        </div>
+        <div>
+          <h4 style="color:#fff;margin-bottom:10px;">Resident Tools</h4>
+          <a href="../forms/acc-comparison.html">Architectural Change Request</a>
+          <a href="../forms/resale-certificate.html">Virginia Resale Certificate ($100)</a>
+          <a href="../forms/neighbor-slip-printable.html?mode=slip">Printable Neighbor Slip</a>
+        </div>
+        <div>
+          <h4 style="color:#fff;margin-bottom:10px;">Community</h4>
+          <a href="https://groups.google.com/a/rollingwoodshoa.org/g/rwhoa-announcements" target="_blank" rel="noopener">Google Group Announcements</a>
+          <a href="https://www.facebook.com/groups/206367492726275" target="_blank" rel="noopener">Facebook Group</a>
+          <a href="../docs/architecture-guide.html">Option A vs C Architecture Guide</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../data/site-data.js"></script>
+  <script>
+    (function () {
+      window.renderPrototypeBar("c2", "../");
+      document.getElementById("header-logo").innerHTML = window.renderRwhoaLogo({ size: 46 });
+      document.getElementById("hero-watermark").innerHTML = window.renderRwhoaLogo({ size: 440, pine: "#2E4A36", bark: "#7C4D2B", frame: "#2E4A36" });
+
+      var toggle = document.getElementById("mobile-toggle");
+      var nav = document.getElementById("nav-links");
+      toggle.addEventListener("click", function () { nav.classList.toggle("open"); });
+
+      var data = window.RWHOA_DATA;
+      document.getElementById("announcements-mount").innerHTML = data.announcements.map(function (a) {
+        return '<div style="padding:12px 0;border-bottom:1px solid var(--border);"><div style="font-size:12px;font-weight:700;color:var(--cedar);">' + a.tag + ' &bull; ' + a.date + '</div><h3 style="font-size:20px;margin:4px 0;">' + a.title + '</h3><p style="margin:0;font-size:14px;color:var(--muted);">' + a.body + '</p></div>';
+      }).join("");
+
+      var mtg = data.meetings.upcoming[0];
+      document.getElementById("upcoming-meeting-mount").innerHTML =
+        '<span class="tag-soft" style="background:rgba(255,255,255,0.16);color:#fff;">Upcoming Meeting</span>' +
+        '<h3 style="margin-top:14px;">' + mtg.title + '</h3>' +
+        '<p style="margin:0 0 10px;font-size:14.5px;color:#E6EFE4;"><strong>' + mtg.displayDate + ' &bull; ' + mtg.time + '</strong><br>' + mtg.location + '</p>' +
+        '<p style="margin:0 0 18px;font-size:13.5px;color:#CFDDCF;">' + mtg.notes + '</p>' +
+        '<a href="https://groups.google.com/a/rollingwoodshoa.org/g/rwhoa-announcements" target="_blank" rel="noopener" class="btn-pill btn-cedar">Watch Google Group for Zoom Link</a>';
+
+      var activeCat = "all", q = "";
+      function renderDocs() {
+        document.getElementById("doc-filters").innerHTML = data.documents.categories.map(function (c) {
+          return '<button type="button" class="chip ' + (c.id === activeCat ? 'active' : '') + '" data-cat="' + c.id + '">' + c.label + '</button>';
+        }).join("");
+        document.getElementById("doc-filters").querySelectorAll("button").forEach(function (b) {
+          b.addEventListener("click", function () { activeCat = b.getAttribute("data-cat"); renderDocs(); });
+        });
+        var rows = data.documents.documents.filter(function (d) {
+          return (activeCat === "all" || d.category === activeCat) && (!q || (d.title + d.summary + d.fileName).toLowerCase().indexOf(q.toLowerCase()) !== -1);
+        });
+        document.getElementById("docs-grid").innerHTML = rows.map(function (d) {
+          return '<article class="doc-tile"><div><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:6px;"><h3>' + d.title + '</h3><span class="tag-soft ' + (d.status === 'archive-review' ? 'warn' : '') + '">' + d.badge + '</span></div><p style="margin:0;font-size:13.5px;color:var(--muted);">' + d.summary + '</p></div><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);padding-top:8px;border-top:1px solid #F0EAE0;"><span>' + d.fileName + '</span><a href="' + d.driveUrl + '" target="_blank" rel="noopener" style="font-weight:700;">Open &rarr;</a></div></article>';
+        }).join("");
+      }
+      document.getElementById("doc-search").addEventListener("input", function (e) { q = e.target.value; renderDocs(); });
+      renderDocs();
+
+      document.getElementById("archive-mount").innerHTML = Object.keys(data.meetings.archiveByYear).map(function (yr) {
+        return '<div style="margin-top:14px;"><strong style="color:var(--cedar);font-size:13px;">' + yr + '</strong><ul style="list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px;">' +
+          data.meetings.archiveByYear[yr].map(function (m) {
+            return '<li style="display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding-bottom:6px;border-bottom:1px solid var(--border);"><span>' + m.date + ' &mdash; ' + m.title + '</span><a href="' + m.url + '" target="_blank" rel="noopener">View</a></li>';
+          }).join("") + '</ul></div>';
+      }).join("");
+    })();
+  </script>
+</body>
+</html>
