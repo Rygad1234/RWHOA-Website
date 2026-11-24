@@ -300,31 +300,66 @@
       '" stroke-width="1" stroke-linecap="round" opacity="0.6">' +
       '<path d="M27 25 L35 33"/><path d="M44 42 L53 51"/><path d="M62 60 L72 70"/><path d="M81 79 L91 89"/>' +
       "</g>" +
-      '<g transform="translate(42 69) rotate(22)">' +
-      '<ellipse cx="0" cy="0" rx="14.5" ry="21.5" fill="' +
+      '<g transform="translate(41 70) rotate(24)">' +
+      '<ellipse cx="0" cy="2" rx="7.5" ry="17" fill="' +
+      fCol +
+      '"/>' +
+      '<g fill="' +
       bCol +
       '" stroke="' +
+      (woodcut ? hCol : fCol) +
+      '" stroke-width="1.15" stroke-linejoin="round">' +
+      '<path d="M-2 -17 L-11.5 -12 L-8.5 -7.5 L-1 -11 Z"/><path d="M2 -17 L11.5 -12 L8.5 -7.5 L1 -11 Z"/>' +
+      '<path d="M-5 -14 L0 -18.5 L5 -14 L3.5 -9 L-3.5 -9 Z"/>' +
+      '<path d="M-5 -10 L-16 -5 L-13 0.5 L-3.5 -4.5 Z"/><path d="M5 -10 L16 -5 L13 0.5 L3.5 -4.5 Z"/>' +
+      '<path d="M-8.5 -8.5 L-3 -12 L1.5 -6 L-4.5 -3 Z"/><path d="M8.5 -8.5 L3 -12 L-1.5 -6 L4.5 -3 Z"/>' +
+      '<path d="M-6 -2 L-18 2.5 L-14.5 8 L-4 3 Z"/><path d="M6 -2 L18 2.5 L14.5 8 L4 3 Z"/>' +
+      '<path d="M-9 -1 L-2.5 -4.5 L2 2.5 L-5 5.5 Z"/><path d="M9 -1 L2.5 -4.5 L-2 2.5 L5 5.5 Z"/>' +
+      '<path d="M-5 5.5 L-14.5 10.5 L-11 15.5 L-3 10.5 Z"/><path d="M5 5.5 L14.5 10.5 L11 15.5 L3 10.5 Z"/>' +
+      '<path d="M-5.5 7 L0 3.5 L5.5 7 L3.5 13 L-3.5 13 Z"/>' +
+      '<path d="M-4 13 L-9.5 18.5 L-5.5 21.5 L-1 16.5 Z"/><path d="M4 13 L9.5 18.5 L5.5 21.5 L1 16.5 Z"/>' +
+      '<path d="M-3.5 15 L0 23.5 L3.5 15 L0 12.5 Z"/>' +
+      "</g>" +
+      (woodcut
+        ? ""
+        : '<g fill="none" stroke="' +
+          hCol +
+          '" stroke-width="0.95" stroke-linecap="round" opacity="0.82">' +
+          '<path d="M-10.5 -11.5 L-8 -8"/><path d="M10.5 -11.5 L8 -8"/>' +
+          '<path d="M-15 -4.5 L-12.5 -0.2"/><path d="M15 -4.5 L12.5 -0.2"/>' +
+          '<path d="M-17 3 L-14 7.2"/><path d="M17 3 L14 7.2"/>' +
+          '<path d="M-13.5 11 L-10.5 14.8"/><path d="M13.5 11 L10.5 14.8"/>' +
+          '<path d="M-4 4 L0 5.5 L4 4"/><path d="M-4.5 10.5 L0 12.2 L4.5 10.5"/>' +
+          "</g>") +
+      "</g>" +
+      '<g transform="translate(80 55) rotate(-20)">' +
+      '<ellipse cx="0" cy="0" rx="5.5" ry="11.5" fill="' +
       fCol +
-      '" stroke-width="1.4"/>' +
-      '<g fill="none" stroke="' +
-      hCol +
-      '" stroke-width="1.3" stroke-linecap="round" opacity="0.9">' +
-      '<path d="M-7 -14 Q0 -9 7 -14"/><path d="M-11 -7 Q-3 -1 4 -7"/><path d="M-3 -7 Q5 -1 11 -7"/>' +
-      '<path d="M-13 0 Q-5 7 2 0"/><path d="M-2 0 Q6 7 13 0"/><path d="M-12 8 Q-4 14 3 8"/>' +
-      '<path d="M-2 8 Q5 14 12 8"/><path d="M-8 15 Q0 20 8 15"/>' +
-      "</g></g>" +
-      '<g transform="translate(79 56) rotate(-18)">' +
-      '<ellipse cx="0" cy="0" rx="11.5" ry="14" fill="' +
+      '"/>' +
+      '<g fill="' +
       bCol +
       '" stroke="' +
-      fCol +
-      '" stroke-width="1.4"/>' +
-      '<g fill="none" stroke="' +
-      hCol +
-      '" stroke-width="1.2" stroke-linecap="round" opacity="0.9">' +
-      '<path d="M-6 -9 Q0 -5 6 -9"/><path d="M-9 -3 Q-2 2 3 -3"/><path d="M-2 -3 Q4 2 9 -3"/>' +
-      '<path d="M-10 3 Q-2 8 3 3"/><path d="M-2 3 Q4 8 10 3"/><path d="M-6 9 Q0 13 6 9"/>' +
-      "</g></g></svg>"
+      (woodcut ? hCol : fCol) +
+      '" stroke-width="1.1" stroke-linejoin="round">' +
+      '<path d="M-1.5 -12.5 L-9 -8.5 L-6.5 -4.5 L-0.5 -7.5 Z"/><path d="M1.5 -12.5 L9 -8.5 L6.5 -4.5 L0.5 -7.5 Z"/>' +
+      '<path d="M-4 -10 L0 -14 L4 -10 L2.5 -6 L-2.5 -6 Z"/>' +
+      '<path d="M-4 -5.5 L-13.5 -1 L-10.5 3.5 L-2.5 -0.5 Z"/><path d="M4 -5.5 L13.5 -1 L10.5 3.5 L2.5 -0.5 Z"/>' +
+      '<path d="M-5 -4 L0 -7 L5 -4 L3.5 1.5 L-3.5 1.5 Z"/>' +
+      '<path d="M-4 1.5 L-12.5 5.5 L-9.5 10 L-2.5 5.5 Z"/><path d="M4 1.5 L12.5 5.5 L9.5 10 L2.5 5.5 Z"/>' +
+      '<path d="M-4.5 2.5 L0 -0.5 L4.5 2.5 L3 8 L-3 8 Z"/>' +
+      '<path d="M-3 8 L-7.5 12.5 L-4 14.5 L-0.5 10.5 Z"/><path d="M3 8 L7.5 12.5 L4 14.5 L0.5 10.5 Z"/>' +
+      '<path d="M-2.8 9.5 L0 16 L2.8 9.5 L0 7.5 Z"/>' +
+      "</g>" +
+      (woodcut
+        ? ""
+        : '<g fill="none" stroke="' +
+          hCol +
+          '" stroke-width="0.9" stroke-linecap="round" opacity="0.82">' +
+          '<path d="M-12.5 -0.8 L-10 3"/><path d="M12.5 -0.8 L10 3"/>' +
+          '<path d="M-11.5 5.8 L-9 9.2"/><path d="M11.5 5.8 L9 9.2"/>' +
+          '<path d="M-3.5 0.5 L0 2 L3.5 0.5"/><path d="M-3 6.5 L0 8 L3 6.5"/>' +
+          "</g>") +
+      "</g></svg>"
     );
   };
 
@@ -336,6 +371,7 @@
       { id: "c2", label: "2: Warm Organic", href: p + "concepts/concept-2-organic.html" },
       { id: "c3", label: "3: Crisp Civic", href: p + "concepts/concept-3-civic.html" },
       { id: "c4", label: "4: Timber & Ink", href: p + "concepts/concept-4-woodcut.html" },
+      { id: "c5", label: "5: Evergreen Birch", href: p + "concepts/concept-5-evergreen-birch.html" },
       { id: "acc", label: "ACC Forms (1 vs 4)", href: p + "forms/acc-comparison.html" },
       { id: "resale", label: "Resale Form ($100)", href: p + "forms/resale-certificate.html" },
       { id: "guide", label: "Option A vs C Guide", href: p + "docs/architecture-guide.html" }

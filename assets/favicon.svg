@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RWHOA Favicon">
-  <rect width="64" height="64" rx="12" fill="#1B3B2B"/>
+  <rect width="64" height="64" rx="12" fill="#0E3A2F"/>
   <rect x="7" y="7" width="50" height="50" rx="4" fill="none" stroke="#F6F3EC" stroke-width="2.2"/>
   <g fill="none" stroke="#DCE5DC" stroke-width="1.4" stroke-linecap="round">
     <path d="M20 20 L10 9"/>
@@ -13,12 +13,14 @@
     <path d="M38 42 L43 56"/>
   </g>
   <path d="M12 14 L16 11 L53 48 L49 52 Z" fill="#B07D4F"/>
-  <g transform="translate(24 37) rotate(22)">
-    <ellipse cx="0" cy="0" rx="7" ry="10.5" fill="#8C5A32" stroke="#F6F3EC" stroke-width="1.1"/>
-    <path d="M-5 -4 Q0 -1 5 -4 M-6 1 Q0 4 6 1 M-4 6 Q0 9 4 6" fill="none" stroke="#F6F3EC" stroke-width="1"/>
+  <!-- Open serrated hanging left pinecone -->
+  <g transform="translate(23 37) rotate(24)">
+    <path d="M0 -10 L-7 -6 L-4 -3 L-9 0 L-6 4 L-7 8 L0 12 L7 8 L6 4 L9 0 L4 -3 L7 -6 Z" fill="#8C5A32" stroke="#F6F3EC" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M-5 -2 L0 0 L5 -2 M-6 3 L0 5 L6 3" fill="none" stroke="#F6F3EC" stroke-width="0.9" stroke-linecap="round"/>
   </g>
-  <g transform="translate(42 30) rotate(-18)">
-    <ellipse cx="0" cy="0" rx="5.5" ry="7" fill="#8C5A32" stroke="#F6F3EC" stroke-width="1.1"/>
-    <path d="M-4 -2 Q0 0 4 -2 M-4 2 Q0 4 4 2" fill="none" stroke="#F6F3EC" stroke-width="1"/>
+  <!-- Open serrated right pinecone -->
+  <g transform="translate(43 29) rotate(-20)">
+    <path d="M0 -8 L-5.5 -4.5 L-3 -2 L-7 1 L-4.5 4 L0 8 L4.5 4 L7 1 L3 -2 L5.5 -4.5 Z" fill="#8C5A32" stroke="#F6F3EC" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M-4 0 L0 1.5 L4 0" fill="none" stroke="#F6F3EC" stroke-width="0.85" stroke-linecap="round"/>
   </g>
 </svg>
